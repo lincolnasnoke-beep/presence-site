@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presence — AI Speech Coach</title>
+<meta name="description" content="Record a practice talk. Presence scores six delivery metrics and shows you exactly what to fix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf8f4; --surface:#f0ece4; --border:#e8e2d8;
+    --ink:#1a1814; --ink2:#5c564e; --ink3:#9e9891;
+    --gold:#c8a96e; --gold-light:#f2e9d8;
+    --error:#b94a48; --error-light:#f5d5d4;
+    --success:#4a7c59; --success-light:#d6ead9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:0 24px}
+
+  /* hero */
+  header{background:var(--ink);color:var(--bg);padding:64px 0 56px;text-align:center}
+  .wordmark{font-family:'Playfair Display',Georgia,serif;font-size:44px;line-height:1.1}
+  .tagline{
+    margin-top:14px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);font-weight:500
+  }
+
+  main{padding:48px 0 72px}
+  h1{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:30px;line-height:1.25}
+  h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:22px;margin-bottom:12px}
+  p{color:var(--ink2);margin-top:14px;font-size:16px}
+  .lead{font-size:17px}
+
+  .metrics{
+    list-style:none;margin:28px 0 0;border-top:1px solid var(--border)
+  }
+  .metrics li{
+    padding:13px 0;border-bottom:1px solid var(--border);
+    font-size:15px;color:var(--ink2);display:flex;gap:12px;align-items:baseline
+  }
+  .metrics b{color:var(--ink);font-weight:500;min-width:124px;display:inline-block}
+
+  .cta{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:var(--gold);color:var(--ink);text-decoration:none;
+    font-weight:600;font-size:16px;letter-spacing:.01em;
+    padding:15px 30px;border-radius:12px;margin-top:30px;
+    border:1px solid #bb9a5c;
+  }
+  .cta:active{opacity:.85}
+
+  .note{font-size:14px;color:var(--ink3);margin-top:18px}
+
+  /* auth panels */
+  #panel{display:none;margin-bottom:40px}
+  .card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:14px;padding:26px 24px
+  }
+  .card.ok{background:var(--success-light);border-color:var(--success)}
+  .card.bad{background:var(--error-light);border-color:var(--error)}
+  .card h2{margin-bottom:6px}
+  .card p{margin-top:10px;font-size:15px;color:var(--ink2)}
+
+  label{
+    display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink3);font-weight:500;margin:20px 0 7px
+  }
+  input{
+    width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+    background:var(--bg);border:1px solid var(--border);border-radius:10px;
+    padding:14px 15px
+  }
+  input:focus{outline:none;border-color:var(--gold)}
+  button{
+    width:100%;font-family:inherit;font-weight:600;font-size:16px;color:var(--ink);
+    background:var(--gold);border:1px solid #bb9a5c;border-radius:12px;
+    padding:15px;margin-top:22px;cursor:pointer;min-height:52px
+  }
+  button:disabled{opacity:.55;cursor:default}
+  .msg{margin-top:14px;font-size:14px}
+  .msg.err{color:var(--error)}
+  .msg.good{color:var(--success)}
+
+  footer{
+    border-top:1px solid var(--border);padding:30px 0 50px;
+    font-size:14px;color:var(--ink3);text-align:center
+  }
+  footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--border)}
+  footer a:hover{color:var(--ink)}
+  .dot{margin:0 9px;color:var(--border)}
+  @media (max-width:420px){
+    .wordmark{font-size:36px}
+    h1{font-size:25px}
+    header{padding:52px 0 44px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="wordmark">Presence</div>
+    <div class="tagline">Presence is a skill. We'll prove it.</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Auth panel: shown only when arriving from a Supabase email link -->
+  <section id="panel" aria-live="polite">
+    <div class="card" id="card">
+      <h2 id="panelTitle">One moment…</h2>
+      <p id="panelBody">Checking your link.</p>
+      <div id="resetForm" style="display:none">
+        <label for="pw">New password</label>
+        <input id="pw" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+        <label for="pw2">Confirm new password</label>
+        <input id="pw2" type="password" autocomplete="new-password" placeholder="Type it again">
+        <button id="save">Set new password</button>
+        <div class="msg" id="msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="marketing">
+    <h1>Find out what you actually sound like.</h1>
+    <p class="lead">
+      Record a practice talk. Presence scores six things that decide whether people
+      believe you — then shows you which one to fix first.
+    </p>
+
+    <ul class="metrics">
+      <li><b>Pace</b> Are you outrunning the room?</li>
+      <li><b>Filler words</b> Every "um", counted and placed.</li>
+      <li><b>Pauses</b> Where you gave people time to think.</li>
+      <li><b>Eye contact</b> Who you were really talking to.</li>
+      <li><b>Gestures</b> What your hands were saying.</li>
+      <li><b>Vocal variety</b> Whether you held attention or flattened out.</li>
+    </ul>
+
+    <a class="cta" id="store" href="https://apps.apple.com/app/apple-store/id6795690979?pt=128732232&amp;ct=website&amp;mt=8">
+      Download on the App&nbsp;Store
+    </a>
+
+    <p class="note">Your recordings aren't kept. Sessions are analysed and the video is discarded.</p>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <a href="https://vivacious-soap-592.notion.site/Privacy-Policy-cf30595282ed82fe9cd601ae1f3ed9cd">Privacy</a>
+  <span class="dot">·</span>
+  <a href="https://vivacious-soap-592.notion.site/Terms-of-Service-for-Presence-3a60595282ed80eb8964f9862896e012">Terms</a>
+  <span class="dot">·</span>
+  <a href="mailto:support@presenceapp.co">Support</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  var SUPABASE_URL = 'https://vvsolgfoyrydqgtiufsb.supabase.co';
+  // Publishable key. Safe in a public page: it only grants what row-level
+  // security allows, and the same key already ships inside the iOS app.
+  var SUPABASE_KEY = 'sb_publishable_x8AkMNFHY7pdWm5Azw-iAA_QyQjGMwe';
+
+  var panel     = document.getElementById('panel');
+  var card      = document.getElementById('card');
+  var title     = document.getElementById('panelTitle');
+  var body      = document.getElementById('panelBody');
+  var resetForm = document.getElementById('resetForm');
+  var marketing = document.getElementById('marketing');
+  var msg       = document.getElementById('msg');
+
+  // Supabase sends tokens either in the hash (implicit) or as ?code= (PKCE),
+  // and errors always in the hash. Read both before supabase-js clears them.
+  var hash  = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+  var query = new URLSearchParams(location.search);
+  var type  = hash.get('type')  || query.get('type');
+  var code  = query.get('code');
+  var errDesc = hash.get('error_description') || query.get('error_description');
+  var hasAuth = !!(type || code || errDesc || hash.get('access_token'));
+
+  if (!hasAuth) return;            // ordinary visit — just show the landing page
+
+  panel.style.display = 'block';
+  marketing.style.display = 'none';
+
+  function show(state, heading, text) {
+    card.className = 'card' + (state ? ' ' + state : '');
+    title.textContent = heading;
+    body.textContent  = text;
+  }
+
+  if (errDesc) {
+    show('bad', 'That link has expired',
+         errDesc.replace(/\+/g, ' ') + ' Request a new email from the app and try again.');
+    marketing.style.display = '';
+    return;
+  }
+
+  if (typeof window.supabase === 'undefined') {
+    show('bad', "Couldn't load", 'Please refresh the page, or open the app and try again.');
+    marketing.style.display = '';
+    return;
+  }
+
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { detectSessionInUrl: true, persistSession: false, autoRefreshToken: false }
+  });
+
+  function ready() {
+    // PKCE links arrive as ?code= and must be exchanged explicitly.
+    if (code) return sb.auth.exchangeCodeForSession(code).then(function (r) { return r.data && r.data.session; });
+    return sb.auth.getSession().then(function (r) { return r.data && r.data.session; });
+  }
+
+  ready().then(function (session) {
+    if (!session) {
+      show('bad', 'This link is no longer valid',
+           'It may have already been used or expired. Open Presence and request a new one.');
+      marketing.style.display = '';
+      return;
+    }
+
+    if (type === 'recovery') {
+      show('', 'Choose a new password', 'Set a new password for ' + (session.user.email || 'your account') + '.');
+      resetForm.style.display = 'block';
+      return;
+    }
+
+    // signup / email_change / magiclink — the address is now verified.
+    show('ok', "You're all set",
+         'Your email is confirmed. Open Presence on your phone and sign in.');
+    marketing.style.display = '';
+  }).catch(function () {
+    show('bad', 'Something went wrong', 'Open Presence and request a new email.');
+    marketing.style.display = '';
+  });
+
+  document.getElementById('save').addEventListener('click', function () {
+    var pw  = document.getElementById('pw').value;
+    var pw2 = document.getElementById('pw2').value;
+    var btn = this;
+
+    msg.className = 'msg';
+    if (pw.length < 8)  { msg.className = 'msg err'; msg.textContent = 'Use at least 8 characters.'; return; }
+    if (pw !== pw2)     { msg.className = 'msg err'; msg.textContent = "Those don't match."; return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+    msg.textContent = '';
+
+    sb.auth.updateUser({ password: pw }).then(function (r) {
+      if (r.error) {
+        btn.disabled = false;
+        btn.textContent = 'Set new password';
+        msg.className = 'msg err';
+        msg.textContent = r.error.message;
+        return;
+      }
+      resetForm.style.display = 'none';
+      show('ok', 'Password changed',
+           'Open Presence on your phone and sign in with your new password.');
+      marketing.style.display = '';
+    });
+  });
+})();
+</script>
+</body>
+</html>
