@@ -34,6 +34,7 @@
     line-height:1.55;-webkit-font-smoothing:antialiased
   }
   .wrap{max-width:620px;margin:0 auto;padding:0 26px}
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   header{padding:48px 0 10px;text-align:center}
   .wordmark{font-family:'Playfair Display',Georgia,serif;font-size:26px;color:var(--cream);text-decoration:none}
   h1{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:34px;line-height:1.18;margin-top:30px}
@@ -53,6 +54,28 @@
   .tier.pick{border-color:var(--gold-dim);box-shadow:0 0 0 1px var(--gold-dim)}
   .tier-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
   .tier-name{color:var(--cream);font-weight:500;font-size:17px}
+  .tier-name i{
+    display:block;font-style:normal;font-weight:400;font-size:13px;
+    color:var(--cream3);margin-top:3px
+  }
+  /* D4.2 comparison matrix. Scrolls inside its own box so the page itself
+     never scrolls sideways on a phone. */
+  .matrixwrap{overflow-x:auto;margin-top:22px;-webkit-overflow-scrolling:touch}
+  table.matrix{border-collapse:collapse;font-size:13px;min-width:480px;width:100%}
+  table.matrix th,table.matrix td{
+    border-bottom:1px solid var(--line);padding:10px 9px;text-align:center;
+    color:var(--cream2);white-space:nowrap
+  }
+  table.matrix thead th{color:var(--cream);font-weight:500;font-size:13px}
+  table.matrix tbody th{
+    text-align:left;font-weight:400;color:var(--cream3);position:sticky;left:0;
+    background:var(--ink);min-width:140px;padding-right:14px
+  }
+  table.matrix td.y{color:var(--gold)}
+  table.matrix td.n{color:var(--line)}
+  table.matrix tfoot td,table.matrix tfoot th{border-bottom:none;padding-top:14px;color:var(--cream)}
+  .scrollhint{color:var(--cream3);font-size:12px;margin-top:9px}
+  @media (min-width:600px){.scrollhint{display:none}}
   .tier-price{font-family:'Playfair Display',Georgia,serif;font-size:24px;white-space:nowrap;line-height:1}
   .tier-price i{font-family:Inter,sans-serif;font-style:normal;font-size:13px;color:var(--cream3)}
   .tier ul{list-style:none;margin-top:13px}
@@ -107,27 +130,28 @@
     <div class="tiergroup">
       <ul class="tiers">
         <li class="tier">
-          <div class="tier-top"><span class="tier-name">Free</span><span class="tier-price">$0</span></div>
+          <div class="tier-top"><span class="tier-name">Free<i>one session a month</i></span><span class="tier-price">$0</span></div>
           <ul>
             <li>One scored session a month</li>
-            <li>All six metrics, scored in full — nothing is withheld from the score</li>
+            <li>All six metrics, scored in full, with the drills that go with them</li>
             <li>No card, no trial clock</li>
           </ul>
         </li>
         <li class="tier">
-          <div class="tier-top"><span class="tier-name">Monthly</span><span class="tier-price">$7.99<i>/mo</i></span></div>
+          <div class="tier-top"><span class="tier-name">Monthly<i>unlimited practice</i></span><span class="tier-price">$7.99<i>/mo</i></span></div>
           <ul>
             <li>Unlimited scored sessions</li>
-            <li>The full drill library, matched to whichever metric came back weakest</li>
+            <li>The same scoring and drills as Free, without the once-a-month cap</li>
             <li>Progress tracking across every session you have recorded</li>
           </ul>
         </li>
         <li class="tier pick">
-          <div class="tier-top"><span class="tier-name">Annual</span><span class="tier-price">$59.99<i>/yr</i></span></div>
+          <div class="tier-top"><span class="tier-name">Annual<i>unlimited, billed yearly</i></span><span class="tier-price">$59.99<i>/yr</i></span></div>
           <ul>
             <li>Everything in Monthly</li>
             <li>Billed once a year, which works out to $5.00 a month</li>
             <li>Saves about 37% against paying monthly</li>
+            <li>Private speech coaching typically runs $100&ndash;300 an hour. This is a year for less than one of those hours.</li>
           </ul>
           <span class="tier-badge">Save ~37%</span>
         </li>
@@ -145,7 +169,7 @@
     <div class="tiergroup">
       <ul class="tiers">
         <li class="tier">
-          <div class="tier-top"><span class="tier-name">Team</span><span class="tier-price">$29.99<i>/mo</i></span></div>
+          <div class="tier-top"><span class="tier-name">Team<i>up to 5 seats</i></span><span class="tier-price">$29.99<i>/mo</i></span></div>
           <ul>
             <li>Up to 5 seats</li>
             <li>Everything in the personal plans, for every seat</li>
@@ -153,7 +177,7 @@
           </ul>
         </li>
         <li class="tier">
-          <div class="tier-top"><span class="tier-name">Company</span><span class="tier-price">$79.99<i>/mo</i></span></div>
+          <div class="tier-top"><span class="tier-name">Company<i>up to 25 seats</i></span><span class="tier-price">$79.99<i>/mo</i></span></div>
           <ul>
             <li>Up to 25 seats</li>
             <li>Manager analytics</li>
@@ -163,6 +187,43 @@
         </li>
       </ul>
     </div>
+  </section>
+
+  <section class="wrap">
+    <h2>What changes between plans</h2>
+    <p>Everything below is the same on every plan except where a row says otherwise. The only thing the free plan limits is how often you can score a talk.</p>
+    <div class="matrixwrap">
+      <table class="matrix">
+        <thead>
+          <tr><th scope="col"><span class="visually-hidden">Feature</span></th>
+              <th scope="col">Free</th><th scope="col">Monthly</th><th scope="col">Annual</th>
+              <th scope="col">Team</th><th scope="col">Company</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Scored sessions</th>
+              <td>1 a month</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">All six metrics</th>
+              <td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Matched drills</th>
+              <td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Seats</th>
+              <td>1</td><td>1</td><td>1</td><td>5</td><td>25</td></tr>
+          <tr><th scope="row">Team dashboard</th>
+              <td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Manager analytics</th>
+              <td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Priority support</th>
+              <td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Industry coaching modes</th>
+              <td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="y">✓</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Price</th>
+              <td>$0</td><td>$7.99/mo</td><td>$59.99/yr</td><td>$29.99/mo</td><td>$79.99/mo</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="scrollhint">Scroll the table sideways to see every plan.</p>
   </section>
 
   <section class="wrap">

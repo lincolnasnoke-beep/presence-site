@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+  // Supabase auth links may still be configured to land on "/". Hand them to
+  // /auth/ with the token intact; the recovery UI lives there, not here.
+  (function () {
+    var h = location.hash || '', q = location.search || '';
+    if (/access_token=|refresh_token=|type=recovery|error_code=|error_description=/.test(h)
+     || /[?&](code|token_hash|type|error|error_code|error_description)=/.test(q)) {
+      location.replace('/auth/' + q + h);
+    }
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presence — AI Speech Coach for Practice Talks (iPhone)</title>
 <meta name="description" content="Record a practice talk. Presence scores six things that decide whether people believe you, and tells you which one to fix first.">
@@ -117,32 +128,6 @@
   footer a{color:var(--cream2);text-decoration:none;border-bottom:1px solid var(--line)}
   .dot{margin:0 9px;color:var(--line)}
 
-  /* ── auth panel ─────────────────────────────────── */
-  #panel{display:none;padding:34px 0 10px}
-  .card{background:var(--ink-raised);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
-  .card.ok{background:var(--success-bg);border-color:var(--success)}
-  .card.bad{background:var(--error-bg);border-color:var(--error)}
-  .card h2{font-size:23px;margin-bottom:4px}
-  .card p{margin-top:10px;font-size:15px;color:var(--cream2)}
-  label{
-    display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--cream3);font-weight:500;margin:22px 0 7px
-  }
-  input{
-    width:100%;font-family:inherit;font-size:16px;color:var(--cream);
-    background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 15px
-  }
-  input:focus{outline:none;border-color:var(--gold)}
-  button{
-    width:100%;font-family:inherit;font-weight:600;font-size:16px;color:var(--ink);
-    background:var(--gold);border:1px solid var(--gold-deep);border-radius:12px;
-    padding:15px;margin-top:24px;cursor:pointer;min-height:52px
-  }
-  button:disabled{opacity:.55;cursor:default}
-  .msg{margin-top:14px;font-size:14px}
-  .msg.err{color:var(--error)}
-  .msg.good{color:var(--success)}
-
   /* ── nav + second path ────────────────────────── */
   nav.top{display:flex;gap:17px;justify-content:center;margin-top:20px;font-size:12.5px;flex-wrap:wrap}
   nav.top a{color:var(--cream3);text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent}
@@ -160,6 +145,10 @@
   .tier{background:var(--ink-raised);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
   .tier-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
   .tier-name{color:var(--cream);font-weight:500;font-size:16px}
+  .tier-name i{
+    display:block;font-style:normal;font-weight:400;font-size:13px;
+    color:var(--cream3);margin-top:3px
+  }
   .tier-price{
     font-family:'Playfair Display',Georgia,serif;font-size:23px;color:var(--cream);
     white-space:nowrap;line-height:1
@@ -281,20 +270,6 @@
 <main>
 
   <!-- Shown only when arriving from a Supabase email link -->
-  <section id="panel" class="wrap" aria-live="polite">
-    <div class="card" id="card">
-      <h2 id="panelTitle">One moment…</h2>
-      <p id="panelBody">Checking your link.</p>
-      <div id="resetForm" style="display:none">
-        <label for="pw">New password</label>
-        <input id="pw" type="password" autocomplete="new-password" placeholder="At least 8 characters">
-        <label for="pw2">Confirm new password</label>
-        <input id="pw2" type="password" autocomplete="new-password" placeholder="Type it again">
-        <button id="save">Set new password</button>
-        <div class="msg" id="msg"></div>
-      </div>
-    </div>
-  </section>
 
   <div id="marketing">
 
@@ -304,8 +279,8 @@
     <section class="wrap" id="metrics">
       <h2>Six things, scored every time.</h2>
       <p class="sub">
-        Eye contact, posture, gestures, facial energy — the half of delivery every
-        other app skips. Same six every session, so you can see which habits are
+        Eye contact, posture and hand gestures — the part of delivery a voice-only
+        app cannot see. Same six every session, so you can see which habits are
         actually shifting.
       </p>
       <ul class="metrics">
@@ -353,16 +328,16 @@
         <h3>For you</h3>
         <ul class="tiers">
           <li class="tier">
-            <div class="tier-top"><span class="tier-name">Free</span><span class="tier-price">$0</span></div>
-            <p class="tier-note">One scored session a month. All six metrics — nothing is held back from the score itself.</p>
+            <div class="tier-top"><span class="tier-name">Free<i>one session a month</i></span><span class="tier-price">$0</span></div>
+            <p class="tier-note">One session a month, scored in full — all six metrics and the drills that go with them.</p>
           </li>
           <li class="tier">
-            <div class="tier-top"><span class="tier-name">Monthly</span><span class="tier-price">$7.99<i>/mo</i></span></div>
-            <p class="tier-note">Unlimited sessions, the full drill library, and progress tracking over time.</p>
+            <div class="tier-top"><span class="tier-name">Monthly<i>unlimited practice</i></span><span class="tier-price">$7.99<i>/mo</i></span></div>
+            <p class="tier-note">Everything in Free, without the once-a-month cap. Practise as often as you want.</p>
           </li>
           <li class="tier">
-            <div class="tier-top"><span class="tier-name">Annual</span><span class="tier-price">$59.99<i>/yr</i></span></div>
-            <p class="tier-note">The same as Monthly, billed once a year. Works out to $5.00 a month.</p>
+            <div class="tier-top"><span class="tier-name">Annual<i>unlimited, billed yearly</i></span><span class="tier-price">$59.99<i>/yr</i></span></div>
+            <p class="tier-note">The same as Monthly, billed once a year — $5.00 a month. Private speech coaching typically runs $100–300 an hour; this is a year for less than one of those.</p>
             <span class="tier-badge">Best value</span>
           </li>
         </ul>
@@ -372,12 +347,12 @@
         <h3>For a team</h3>
         <ul class="tiers">
           <li class="tier">
-            <div class="tier-top"><span class="tier-name">Team</span><span class="tier-price">$29.99<i>/mo</i></span></div>
-            <p class="tier-note">Up to 5 seats, and a dashboard showing which metric the team as a whole is worst at.</p>
+            <div class="tier-top"><span class="tier-name">Team<i>up to 5 seats</i></span><span class="tier-price">$29.99<i>/mo</i></span></div>
+            <p class="tier-note">A dashboard showing which of the six the team as a whole is worst at, so you drill the right one.</p>
           </li>
           <li class="tier">
-            <div class="tier-top"><span class="tier-name">Company</span><span class="tier-price">$79.99<i>/mo</i></span></div>
-            <p class="tier-note">Up to 25 seats, manager analytics, priority support, and coaching modes tuned to your industry.</p>
+            <div class="tier-top"><span class="tier-name">Company<i>up to 25 seats</i></span><span class="tier-price">$79.99<i>/mo</i></span></div>
+            <p class="tier-note">Manager analytics, priority support, and coaching modes tuned to your industry.</p>
           </li>
         </ul>
       </div>
@@ -430,28 +405,6 @@
       </div>
     </section>
 
-    <section class="wrap" id="who">
-      <div class="pull">
-        <h2>Who made this</h2>
-        <div class="wholine">
-          <img class="portrait" src="shots/founder.jpg" alt="Lincoln Snoke"
-               width="76" height="76" loading="lazy">
-          <div>
-            <b>Lincoln Snoke</b>
-            <span>Builds and runs Presence</span>
-          </div>
-        </div>
-        <p>
-          “You did great” is the only feedback most people ever get, and it
-          isn’t feedback. Presence gives you six numbers instead.
-        </p>
-        <p style="margin-top:14px">
-          No team, no investors, no support queue. The address at the bottom of
-          this page comes to me, and I answer it.
-        </p>
-      </div>
-    </section>
-
     <!-- ─────────────────────────────────────────────────────────────────────
          SOCIAL PROOF — built and styled, deliberately left empty.
          Uncomment this block and drop in real quotes the moment you have them.
@@ -474,6 +427,29 @@
       <p class="paynote">RATING once there are reviews, e.g. 4.8 from 31 ratings on the App Store.</p>
     </section>
          ───────────────────────────────────────────────────────────────────── -->
+
+    <section class="wrap" id="who">
+      <div class="pull">
+        <h2>Who made this</h2>
+        <div class="wholine">
+          <img class="portrait" src="shots/founder.jpg" alt="Lincoln Snoke"
+               width="76" height="76" loading="lazy">
+          <div>
+            <b>Lincoln Snoke</b>
+            <span>Builds and runs Presence</span>
+          </div>
+        </div>
+        <p>
+          “You did great” is the only feedback most people ever get, and it
+          isn’t feedback. Presence gives you six numbers instead.
+        </p>
+        <p style="margin-top:14px">
+          No team, no investors, no support queue. The address at the bottom of
+          this page comes to me, and I answer it.
+        </p>
+      </div>
+    </section>
+
 
 
     <div class="closer wrap">
@@ -528,116 +504,5 @@
 })();
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script>
-(function () {
-  var SUPABASE_URL = 'https://vvsolgfoyrydqgtiufsb.supabase.co';
-  // Publishable key. Safe in a public page: it only grants what row-level
-  // security allows, and the same key already ships inside the iOS app.
-  var SUPABASE_KEY = 'sb_publishable_x8AkMNFHY7pdWm5Azw-iAA_QyQjGMwe';
-
-  var panel     = document.getElementById('panel');
-  var card      = document.getElementById('card');
-  var title     = document.getElementById('panelTitle');
-  var body      = document.getElementById('panelBody');
-  var resetForm = document.getElementById('resetForm');
-  var marketing = document.getElementById('marketing');
-  var msg       = document.getElementById('msg');
-
-  // Supabase sends tokens either in the hash (implicit) or as ?code= (PKCE),
-  // and errors always in the hash. Read both before supabase-js clears them.
-  var hash  = new URLSearchParams((location.hash || '').replace(/^#/, ''));
-  var query = new URLSearchParams(location.search);
-  var type  = hash.get('type')  || query.get('type');
-  var code  = query.get('code');
-  var errDesc = hash.get('error_description') || query.get('error_description');
-  var hasAuth = !!(type || code || errDesc || hash.get('access_token'));
-
-  if (!hasAuth) return;            // ordinary visit — just show the landing page
-
-  panel.style.display = 'block';
-  marketing.style.display = 'none';
-
-  function show(state, heading, text) {
-    card.className = 'card' + (state ? ' ' + state : '');
-    title.textContent = heading;
-    body.textContent  = text;
-  }
-
-  if (errDesc) {
-    show('bad', 'That link has expired',
-         errDesc.replace(/\+/g, ' ') + ' Request a new email from the app and try again.');
-    marketing.style.display = '';
-    return;
-  }
-
-  if (typeof window.supabase === 'undefined') {
-    show('bad', "Couldn't load", 'Please refresh the page, or open the app and try again.');
-    marketing.style.display = '';
-    return;
-  }
-
-  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-    auth: { detectSessionInUrl: true, persistSession: false, autoRefreshToken: false }
-  });
-
-  function ready() {
-    // PKCE links arrive as ?code= and must be exchanged explicitly.
-    if (code) return sb.auth.exchangeCodeForSession(code).then(function (r) { return r.data && r.data.session; });
-    return sb.auth.getSession().then(function (r) { return r.data && r.data.session; });
-  }
-
-  ready().then(function (session) {
-    if (!session) {
-      show('bad', 'This link is no longer valid',
-           'It may have already been used or expired. Open Presence and request a new one.');
-      marketing.style.display = '';
-      return;
-    }
-
-    if (type === 'recovery') {
-      show('', 'Choose a new password', 'Set a new password for ' + (session.user.email || 'your account') + '.');
-      resetForm.style.display = 'block';
-      return;
-    }
-
-    // signup / email_change / magiclink — the address is now verified.
-    show('ok', "You're all set",
-         'Your email is confirmed. Open Presence on your phone and sign in.');
-    marketing.style.display = '';
-  }).catch(function () {
-    show('bad', 'Something went wrong', 'Open Presence and request a new email.');
-    marketing.style.display = '';
-  });
-
-  document.getElementById('save').addEventListener('click', function () {
-    var pw  = document.getElementById('pw').value;
-    var pw2 = document.getElementById('pw2').value;
-    var btn = this;
-
-    msg.className = 'msg';
-    if (pw.length < 8)  { msg.className = 'msg err'; msg.textContent = 'Use at least 8 characters.'; return; }
-    if (pw !== pw2)     { msg.className = 'msg err'; msg.textContent = "Those don't match."; return; }
-
-    btn.disabled = true;
-    btn.textContent = 'Saving…';
-    msg.textContent = '';
-
-    sb.auth.updateUser({ password: pw }).then(function (r) {
-      if (r.error) {
-        btn.disabled = false;
-        btn.textContent = 'Set new password';
-        msg.className = 'msg err';
-        msg.textContent = r.error.message;
-        return;
-      }
-      resetForm.style.display = 'none';
-      show('ok', 'Password changed',
-           'Open Presence on your phone and sign in with your new password.');
-      marketing.style.display = '';
-    });
-  });
-})();
-</script>
 </body>
 </html>

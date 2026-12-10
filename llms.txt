@@ -15,8 +15,9 @@ Six metrics, the same every session:
 - Hand gestures — what your hands were doing
 - Facial energy — whether you held attention or flattened out
 
-Four of the six (eye contact, posture, hand gestures, facial energy) are visual
-and require the camera. Most competing apps score audio only.
+Four of the six (eye contact, posture, hand gestures, facial energy) require the
+camera. Eye contact, posture and hand gestures in particular are not scored by the
+main voice-first competitors.
 
 The metrics are counts and measurements, not quality judgements. Presence has no
 opinion on the content of what you said.

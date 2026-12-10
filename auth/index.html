@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account — Presence</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a1814">
+<link rel="icon" href="../shots/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* sampled from the App Store panels so the page and the artwork are the same material */
+    --ink:#1a1814;        /* panel base */
+    --ink-raised:#262320; /* the lighter shape inside the panels */
+    --line:#2e2a25;
+    --cream:#faf8f4; --cream2:#c9c3ba; --cream3:#8d877e;
+    --gold:#c8a96e; --gold-deep:#bb9a5c; --gold-dim:#6b5b3c;
+    --error:#e39a98; --error-bg:#3a2321;
+    --success:#9ecfab; --success-bg:#1f3326;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;background:var(--ink)}
+  body{
+    background:var(--ink);color:var(--cream);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased
+  }
+  .wrap{max-width:620px;margin:0 auto;padding:0 26px}
+  header{padding:48px 0 0;text-align:center}
+  .wordmark{font-family:'Playfair Display',Georgia,serif;font-size:26px;color:var(--cream);text-decoration:none}
+  h2{font-family:'Playfair Display',Georgia,serif;font-weight:400}
+  footer{padding:40px 0 54px;font-size:14px;color:var(--cream3);text-align:center}
+  footer a{color:var(--cream2);text-decoration:none;border-bottom:1px solid var(--line)}
+  .dot{margin:0 9px;color:var(--line)}
+  footer a,a.wordmark{position:relative}
+  footer a::after,a.wordmark::after{
+    content:'';position:absolute;left:-6px;right:-6px;top:50%;
+    transform:translateY(-50%);height:44px
+  }
+  /* ── auth panel ─────────────────────────────────── */
+  #panel{display:none;padding:34px 0 10px}
+  .card{background:var(--ink-raised);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
+  .card.ok{background:var(--success-bg);border-color:var(--success)}
+  .card.bad{background:var(--error-bg);border-color:var(--error)}
+  .card h2{font-size:23px;margin-bottom:4px}
+  .card p{margin-top:10px;font-size:15px;color:var(--cream2)}
+  label{
+    display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--cream3);font-weight:500;margin:22px 0 7px
+  }
+  input{
+    width:100%;font-family:inherit;font-size:16px;color:var(--cream);
+    background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 15px
+  }
+  input:focus{outline:none;border-color:var(--gold)}
+  button{
+    width:100%;font-family:inherit;font-weight:600;font-size:16px;color:var(--ink);
+    background:var(--gold);border:1px solid var(--gold-deep);border-radius:12px;
+    padding:15px;margin-top:24px;cursor:pointer;min-height:52px
+  }
+  button:disabled{opacity:.55;cursor:default}
+  .msg{margin-top:14px;font-size:14px}
+  .msg.err{color:var(--error)}
+  .msg.good{color:var(--success)}
+
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <a class="wordmark" href="../">Presence</a>
+</header>
+
+<main>
+  <section id="panel" class="wrap" aria-live="polite">
+    <div class="card" id="card">
+      <h2 id="panelTitle">One moment…</h2>
+      <p id="panelBody">Checking your link.</p>
+      <div id="resetForm" style="display:none">
+        <label for="pw">New password</label>
+        <input id="pw" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+        <label for="pw2">Confirm new password</label>
+        <input id="pw2" type="password" autocomplete="new-password" placeholder="Type it again">
+        <button id="save">Set new password</button>
+        <div class="msg" id="msg"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a href="../">Home</a>
+  <span class="dot">·</span>
+  <a href="mailto:support@presenceapp.co">Support</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  var SUPABASE_URL = 'https://vvsolgfoyrydqgtiufsb.supabase.co';
+  // Publishable key. Safe in a public page: it only grants what row-level
+  // security allows, and the same key already ships inside the iOS app.
+  var SUPABASE_KEY = 'sb_publishable_x8AkMNFHY7pdWm5Azw-iAA_QyQjGMwe';
+
+  var panel     = document.getElementById('panel');
+  var card      = document.getElementById('card');
+  var title     = document.getElementById('panelTitle');
+  var body      = document.getElementById('panelBody');
+  var resetForm = document.getElementById('resetForm');
+  // No landing content on this page; the show/hide calls below become no-ops.
+  var marketing = document.createElement('div');
+  var msg       = document.getElementById('msg');
+
+  // Supabase sends tokens either in the hash (implicit) or as ?code= (PKCE),
+  // and errors always in the hash. Read both before supabase-js clears them.
+  var hash  = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+  var query = new URLSearchParams(location.search);
+  var type  = hash.get('type')  || query.get('type');
+  var code  = query.get('code');
+  var errDesc = hash.get('error_description') || query.get('error_description');
+  var hasAuth = !!(type || code || errDesc || hash.get('access_token'));
+
+  if (!hasAuth) {                  // someone opened /auth/ with no link
+    panel.style.display = 'block';
+    show('', 'Nothing to confirm here',
+         'This page handles the email confirmation and password reset links sent by the '
+       + 'Presence app. Open the app to request a new one.');
+    return;
+  }
+
+  panel.style.display = 'block';
+  marketing.style.display = 'none';
+
+  function show(state, heading, text) {
+    card.className = 'card' + (state ? ' ' + state : '');
+    title.textContent = heading;
+    body.textContent  = text;
+  }
+
+  if (errDesc) {
+    show('bad', 'That link has expired',
+         errDesc.replace(/\+/g, ' ') + ' Request a new email from the app and try again.');
+    marketing.style.display = '';
+    return;
+  }
+
+  if (typeof window.supabase === 'undefined') {
+    show('bad', "Couldn't load", 'Please refresh the page, or open the app and try again.');
+    marketing.style.display = '';
+    return;
+  }
+
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { detectSessionInUrl: true, persistSession: false, autoRefreshToken: false }
+  });
+
+  function ready() {
+    // PKCE links arrive as ?code= and must be exchanged explicitly.
+    if (code) return sb.auth.exchangeCodeForSession(code).then(function (r) { return r.data && r.data.session; });
+    return sb.auth.getSession().then(function (r) { return r.data && r.data.session; });
+  }
+
+  ready().then(function (session) {
+    if (!session) {
+      show('bad', 'This link is no longer valid',
+           'It may have already been used or expired. Open Presence and request a new one.');
+      marketing.style.display = '';
+      return;
+    }
+
+    if (type === 'recovery') {
+      show('', 'Choose a new password', 'Set a new password for ' + (session.user.email || 'your account') + '.');
+      resetForm.style.display = 'block';
+      return;
+    }
+
+    // signup / email_change / magiclink — the address is now verified.
+    show('ok', "You're all set",
+         'Your email is confirmed. Open Presence on your phone and sign in.');
+    marketing.style.display = '';
+  }).catch(function () {
+    show('bad', 'Something went wrong', 'Open Presence and request a new email.');
+    marketing.style.display = '';
+  });
+
+  document.getElementById('save').addEventListener('click', function () {
+    var pw  = document.getElementById('pw').value;
+    var pw2 = document.getElementById('pw2').value;
+    var btn = this;
+
+    msg.className = 'msg';
+    if (pw.length < 8)  { msg.className = 'msg err'; msg.textContent = 'Use at least 8 characters.'; return; }
+    if (pw !== pw2)     { msg.className = 'msg err'; msg.textContent = "Those don't match."; return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+    msg.textContent = '';
+
+    sb.auth.updateUser({ password: pw }).then(function (r) {
+      if (r.error) {
+        btn.disabled = false;
+        btn.textContent = 'Set new password';
+        msg.className = 'msg err';
+        msg.textContent = r.error.message;
+        return;
+      }
+      resetForm.style.display = 'none';
+      show('ok', 'Password changed',
+           'Open Presence on your phone and sign in with your new password.');
+      marketing.style.display = '';
+    });
+  });
+})();
+</script>
+</body>
+</html>
