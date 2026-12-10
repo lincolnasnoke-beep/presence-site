@@ -3,240 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Presence — AI Speech Coach</title>
-<meta name="description" content="Record a practice talk. Presence scores six things that decide whether people believe you, and tells you which one to fix first.">
-<meta property="og:title" content="Presence — AI Speech Coach">
-<meta property="og:description" content="Find out what you actually sound like. Six metrics, real numbers, on any talk you record.">
+<title>Plans and pricing — Presence</title>
+<meta name="description" content="Presence costs nothing for one scored session a month. Unlimited is $7.99/mo or $59.99/yr. Team plans start at $29/mo for 5 seats. All billed through the App Store.">
+<meta property="og:title" content="Plans and pricing — Presence">
+<meta property="og:description" content="One free session a month. Unlimited from $7.99/mo. Team plans from $29/mo.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://presenceapp.co/pricing/">
+<meta property="og:image" content="https://presenceapp.co/shots/01@2x.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Plans and pricing — Presence">
+<meta name="twitter:description" content="One free session a month. Unlimited from $7.99/mo. Team plans from $29/mo.">
+<meta name="twitter:image" content="https://presenceapp.co/shots/01@2x.jpg">
 <meta name="theme-color" content="#1a1814">
-<link rel="icon" href="shots/icon.png">
+<link rel="canonical" href="https://presenceapp.co/pricing/">
+<link rel="icon" href="../shots/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* sampled from the App Store panels so the page and the artwork are the same material */
-    --ink:#1a1814;        /* panel base */
-    --ink-raised:#262320; /* the lighter shape inside the panels */
-    --line:#2e2a25;
+    --ink:#1a1814; --ink-raised:#262320; --line:#2e2a25;
     --cream:#faf8f4; --cream2:#c9c3ba; --cream3:#8d877e;
     --gold:#c8a96e; --gold-deep:#bb9a5c; --gold-dim:#6b5b3c;
-    --error:#e39a98; --error-bg:#3a2321;
-    --success:#9ecfab; --success-bg:#1f3326;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--ink)}
+  html{-webkit-text-size-adjust:100%;background:var(--ink);scroll-behavior:smooth}
   body{
-    background:var(--ink); color:var(--cream);
+    background:var(--ink);color:var(--cream);
     font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
-    line-height:1.55; -webkit-font-smoothing:antialiased;
+    line-height:1.55;-webkit-font-smoothing:antialiased
   }
   .wrap{max-width:620px;margin:0 auto;padding:0 26px}
-
-  /* ── hero ───────────────────────────────────────── */
-  header{padding:62px 0 20px;text-align:center}
-  .wordmark{font-family:'Playfair Display',Georgia,serif;font-size:30px}
-  .eyebrow{
-    margin-top:10px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;
-    color:var(--gold);font-weight:500
+  header{padding:48px 0 10px;text-align:center}
+  .wordmark{font-family:'Playfair Display',Georgia,serif;font-size:26px;color:var(--cream);text-decoration:none}
+  h1{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:34px;line-height:1.18;margin-top:30px}
+  .lede{color:var(--cream2);margin-top:16px;font-size:17px}
+  section{margin:62px 0}
+  section>h2:first-child{margin-bottom:4px}
+  h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:25px;line-height:1.25}
+  h2+p,h2+ul{margin-top:12px}
+  p{color:var(--cream2);font-size:16px}
+  .tiergroup{margin-top:26px}
+  .tiergroup h3{
+    font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+    font-weight:500;margin-bottom:12px
   }
-  .hero-h{
-    font-family:'Playfair Display',Georgia,serif;font-weight:400;
-    font-size:36px;line-height:1.18;margin-top:36px
+  .tiers{list-style:none;display:grid;gap:12px}
+  .tier{background:var(--ink-raised);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .tier.pick{border-color:var(--gold-dim);box-shadow:0 0 0 1px var(--gold-dim)}
+  .tier-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+  .tier-name{color:var(--cream);font-weight:500;font-size:17px}
+  .tier-price{font-family:'Playfair Display',Georgia,serif;font-size:24px;white-space:nowrap;line-height:1}
+  .tier-price i{font-family:Inter,sans-serif;font-style:normal;font-size:13px;color:var(--cream3)}
+  .tier ul{list-style:none;margin-top:13px}
+  .tier li{
+    font-size:14px;color:var(--cream2);padding-left:20px;position:relative;margin-top:7px
   }
-  .hero-p{color:var(--cream2);margin-top:18px;font-size:17px;max-width:30em;margin-inline:auto}
-
+  .tier li::before{content:'';position:absolute;left:4px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold-dim)}
+  .tier-badge{
+    display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);border:1px solid var(--gold-dim);border-radius:99px;padding:3px 10px;margin-top:13px
+  }
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq>div{border-bottom:1px solid var(--line);padding:18px 2px}
+  .faq b{display:block;color:var(--cream);font-weight:500;font-size:15px;margin-bottom:6px}
+  .faq p{font-size:15px}
   .cta{
     display:inline-flex;align-items:center;gap:10px;justify-content:center;
-    background:var(--gold);color:var(--ink);text-decoration:none;
-    font-weight:600;font-size:16px;padding:16px 30px;border-radius:12px;
-    margin-top:30px;border:1px solid var(--gold-deep)
+    background:var(--gold);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;
+    padding:16px 30px;border-radius:12px;margin-top:26px;border:1px solid var(--gold-deep)
   }
-  .cta:active{transform:translateY(1px)}
   .cta svg{width:18px;height:18px;flex:none}
-  .free{display:block;margin-top:14px;font-size:13px;color:var(--cream3)}
-
-  /* ── screenshots: no frame, edges dissolved into the page ── */
-  .shot{
-    margin:14px auto 22px;max-width:402px;
-    opacity:0;transform:translateY(36px);
-    transition:opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1);
-    will-change:opacity, transform;
-  }
-  .shot.in{opacity:1;transform:none}
-  .shot img{
-    width:100%;height:auto;display:block;
-    /* the panels carry two background tones, so a flat page colour would seam.
-       Feathering all four edges hides the join whichever tone meets the page. */
-    -webkit-mask-image:
-      linear-gradient(to right,  transparent 0, #000 11%, #000 89%, transparent 100%),
-      linear-gradient(to bottom, transparent 0, #000 7%,  #000 93%, transparent 100%);
-    mask-image:
-      linear-gradient(to right,  transparent 0, #000 11%, #000 89%, transparent 100%),
-      linear-gradient(to bottom, transparent 0, #000 7%,  #000 93%, transparent 100%);
-    -webkit-mask-composite:source-in;
-    mask-composite:intersect;
-  }
-
-  /* ── sections ───────────────────────────────────── */
-  main{padding-top:10px}
-  section{margin:54px 0 62px}
-  h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:27px;line-height:1.25}
-  .sub{color:var(--cream2);margin-top:12px;font-size:16px}
-
-  .metrics{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
-  .metrics li{
-    padding:14px 2px;border-bottom:1px solid var(--line);
-    display:flex;gap:14px;align-items:baseline;font-size:15px;color:var(--cream2)
-  }
-  .metrics b{color:var(--cream);font-weight:500;min-width:118px;flex:none}
-
-  .steps{list-style:none;counter-reset:s;margin-top:26px}
-  .steps li{counter-increment:s;position:relative;padding:0 0 26px 46px;font-size:16px;color:var(--cream2)}
-  .steps li::before{
-    content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;
-    border-radius:50%;background:var(--ink-raised);border:1px solid var(--gold-dim);
-    color:var(--gold);font-size:13px;font-weight:600;
-    display:flex;align-items:center;justify-content:center
-  }
-  .steps b{color:var(--cream);font-weight:500}
-
-  .pull{background:var(--ink-raised);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
-  .pull p{color:var(--cream2);font-size:15px;margin-top:10px}
-
-  .closer{text-align:center;margin:56px auto 10px}
-
+  .closer{text-align:center;margin:52px auto 10px}
   footer{padding:30px 0 54px;font-size:14px;color:var(--cream3);text-align:center}
   footer a{color:var(--cream2);text-decoration:none;border-bottom:1px solid var(--line)}
   .dot{margin:0 9px;color:var(--line)}
 
-  /* ── auth panel ─────────────────────────────────── */
-  #panel{display:none;padding:34px 0 10px}
-  .card{background:var(--ink-raised);border:1px solid var(--line);border-radius:16px;padding:28px 24px}
-  .card.ok{background:var(--success-bg);border-color:var(--success)}
-  .card.bad{background:var(--error-bg);border-color:var(--error)}
-  .card h2{font-size:23px;margin-bottom:4px}
-  .card p{margin-top:10px;font-size:15px;color:var(--cream2)}
-  label{
-    display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--cream3);font-weight:500;margin:22px 0 7px
+  /* Tap targets: the audit wants 44px+. A centred overlay gives the full hit
+     area without moving anything on the page. */
+  nav.top a,footer a,.second,.paynote a,a.wordmark{position:relative}
+  nav.top a::after,footer a::after,.second::after,.paynote a::after,a.wordmark::after{
+    content:'';position:absolute;left:-6px;right:-6px;top:50%;
+    transform:translateY(-50%);height:44px
   }
-  input{
-    width:100%;font-family:inherit;font-size:16px;color:var(--cream);
-    background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 15px
-  }
-  input:focus{outline:none;border-color:var(--gold)}
-  button{
-    width:100%;font-family:inherit;font-weight:600;font-size:16px;color:var(--ink);
-    background:var(--gold);border:1px solid var(--gold-deep);border-radius:12px;
-    padding:15px;margin-top:24px;cursor:pointer;min-height:52px
-  }
-  button:disabled{opacity:.55;cursor:default}
-  .msg{margin-top:14px;font-size:14px}
-  .msg.err{color:var(--error)}
-  .msg.good{color:var(--success)}
-
-  @media (prefers-reduced-motion:reduce){
-    .shot{opacity:1;transform:none;transition:none}
-    html{scroll-behavior:auto}
-  }
-  @media (max-width:420px){
-    .hero-h{font-size:30px}
-    h2{font-size:24px}
-  }
+  @media (max-width:420px){h1{font-size:29px}h2{font-size:23px}}
 </style>
 </head>
 <body>
 
 <header class="wrap">
-  <div class="wordmark">Presence</div>
-  <div class="eyebrow">Presence is a skill</div>
-  <h1 class="hero-h">Find out what you<br>actually sound like.</h1>
-  <p class="hero-p">
-    Record a practice talk. Presence scores the six things that decide whether
-    people believe you — and tells you which one to fix first.
+  <a class="wordmark" href="../">Presence</a>
+  <h1>Plans and pricing</h1>
+  <p class="lede">
+    Everything is bought inside the iPhone app through the App Store. There is no
+    account to create on this website and nothing to pay here.
   </p>
-  <a class="cta" href="https://apps.apple.com/app/apple-store/id6795690979?pt=128732232&amp;ct=website&amp;mt=8">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.5zM14.2 5.3c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
-    Download on the App&nbsp;Store
-  </a>
-  <span class="free">Free to try · iPhone</span>
 </header>
 
 <main>
 
-  <!-- Shown only when arriving from a Supabase email link -->
-  <section id="panel" class="wrap" aria-live="polite">
-    <div class="card" id="card">
-      <h2 id="panelTitle">One moment…</h2>
-      <p id="panelBody">Checking your link.</p>
-      <div id="resetForm" style="display:none">
-        <label for="pw">New password</label>
-        <input id="pw" type="password" autocomplete="new-password" placeholder="At least 8 characters">
-        <label for="pw2">Confirm new password</label>
-        <input id="pw2" type="password" autocomplete="new-password" placeholder="Type it again">
-        <button id="save">Set new password</button>
-        <div class="msg" id="msg"></div>
+  <section class="wrap">
+    <h2>For you</h2>
+    <div class="tiergroup">
+      <ul class="tiers">
+        <li class="tier">
+          <div class="tier-top"><span class="tier-name">Free</span><span class="tier-price">$0</span></div>
+          <ul>
+            <li>One scored session a month</li>
+            <li>All six metrics, scored in full — nothing is withheld from the score</li>
+            <li>No card, no trial clock</li>
+          </ul>
+        </li>
+        <li class="tier">
+          <div class="tier-top"><span class="tier-name">Monthly</span><span class="tier-price">$7.99<i>/mo</i></span></div>
+          <ul>
+            <li>Unlimited scored sessions</li>
+            <li>The full drill library, matched to whichever metric came back weakest</li>
+            <li>Progress tracking across every session you have recorded</li>
+          </ul>
+        </li>
+        <li class="tier pick">
+          <div class="tier-top"><span class="tier-name">Annual</span><span class="tier-price">$59.99<i>/yr</i></span></div>
+          <ul>
+            <li>Everything in Monthly</li>
+            <li>Billed once a year, which works out to $5.00 a month</li>
+            <li>Saves about 37% against paying monthly</li>
+          </ul>
+          <span class="tier-badge">Save ~37%</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>For a team</h2>
+    <p>
+      One person pays and invites the rest by email. Each person records their own
+      sessions and sees their own scores; the owner sees where the group is weakest
+      rather than individual recordings.
+    </p>
+    <div class="tiergroup">
+      <ul class="tiers">
+        <li class="tier">
+          <div class="tier-top"><span class="tier-name">Team</span><span class="tier-price">$29.99<i>/mo</i></span></div>
+          <ul>
+            <li>Up to 5 seats</li>
+            <li>Everything in the personal plans, for every seat</li>
+            <li>Team dashboard showing the group's weakest metric</li>
+          </ul>
+        </li>
+        <li class="tier">
+          <div class="tier-top"><span class="tier-name">Company</span><span class="tier-price">$79.99<i>/mo</i></span></div>
+          <ul>
+            <li>Up to 25 seats</li>
+            <li>Manager analytics</li>
+            <li>Priority support</li>
+            <li>Coaching modes tuned to your industry</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2>How billing works</h2>
+    <div class="faq">
+      <div>
+        <b>Who charges me?</b>
+        <p>Apple does. Prices on this page are in US dollars; the App Store bills in your own currency and shows the exact amount before you confirm.</p>
+      </div>
+      <div>
+        <b>How do I cancel?</b>
+        <p>In iOS Settings, under your Apple Account, then Subscriptions. Cancelling is handled by Apple, not by Presence, so it works even if you delete the app.</p>
+      </div>
+      <div>
+        <b>What happens when a plan ends?</b>
+        <p>You drop back to one scored session a month. Sessions you already recorded stay, along with their scores.</p>
+      </div>
+      <div>
+        <b>What happens to a team when the plan ends?</b>
+        <p>Team features stop for everyone on it, the owner included, and no new invites can be sent until the plan is active again.</p>
+      </div>
+      <div>
+        <b>Can I switch between monthly and annual?</b>
+        <p>Yes, from the same Subscriptions screen in iOS Settings. Apple handles the proration.</p>
+      </div>
+      <div>
+        <b>Do you keep my recordings?</b>
+        <p>No. Each session is analysed and the video is discarded once the score is written. Nothing is stored and nothing is used to train anything.</p>
       </div>
     </div>
   </section>
 
-  <div id="marketing">
-
-    <figure class="shot"><img src="shots/01.jpg" srcset="shots/01.jpg 603w, shots/01@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Presence home screen with an overall score of 84" loading="lazy" width="560" height="1218"></figure>
-    <figure class="shot"><img src="shots/02.jpg" srcset="shots/02.jpg 603w, shots/02@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Score breakdown across six delivery metrics" loading="lazy" width="560" height="1218"></figure>
-
-    <section class="wrap">
-      <h2>Six things, scored every time.</h2>
-      <p class="sub">The same six, session after session, so you can see which habits are actually shifting.</p>
-      <ul class="metrics">
-        <li><b>Eye contact</b> Who you were really talking to.</li>
-        <li><b>Filler words</b> Every "um", counted and placed.</li>
-        <li><b>Speaking pace</b> Whether you outran the room.</li>
-        <li><b>Posture</b> What you looked like holding the floor.</li>
-        <li><b>Hand gestures</b> What your hands were saying.</li>
-        <li><b>Facial energy</b> Whether you held attention or flattened out.</li>
-      </ul>
-    </section>
-
-    <figure class="shot"><img src="shots/03.jpg" srcset="shots/03.jpg 603w, shots/03@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="A practice drill in the app" loading="lazy" width="560" height="1218"></figure>
-
-    <section class="wrap">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><b>Record a talk.</b> Ninety seconds is enough. Or upload something you've already filmed.</li>
-        <li><b>Get the numbers.</b> An overall score, a breakdown across all six, and what the app actually saw.</li>
-        <li><b>Fix one habit.</b> 39 drills, matched to whichever metric came back weakest.</li>
-      </ol>
-    </section>
-
-    <figure class="shot"><img src="shots/04.jpg" srcset="shots/04.jpg 603w, shots/04@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Progress chart showing scores over time" loading="lazy" width="560" height="1218"></figure>
-    <figure class="shot"><img src="shots/05.jpg" srcset="shots/05.jpg 603w, shots/05@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Team dashboard showing where a team is weakest" loading="lazy" width="560" height="1218"></figure>
-
-    <section class="wrap">
-      <div class="pull">
-        <h2>Your recordings aren't kept.</h2>
-        <p>
-          Sessions are analysed and the video is discarded. Nothing sits on a server
-          waiting to be found, and nothing is used to train anything.
-        </p>
-      </div>
-    </section>
-
-    <div class="closer wrap">
-      <h2>Command the room. Every&nbsp;time.</h2>
-      <p class="sub">Most people have no idea what they sound like. The only feedback they get is whether somebody looked bored.</p>
-      <a class="cta" href="https://apps.apple.com/app/apple-store/id6795690979?pt=128732232&amp;ct=website_footer&amp;mt=8">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.5zM14.2 5.3c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
-        Download on the App&nbsp;Store
-      </a>
-    </div>
-
+  <div class="closer wrap">
+    <h2>Start with the free one.</h2>
+    <p>One session is enough to see what the numbers say about you.</p>
+    <a class="cta" href="https://apps.apple.com/app/apple-store/id6795690979?pt=128732232&amp;ct=pricing_page&amp;mt=8">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.5zM14.2 5.3c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
+      Download on the App&nbsp;Store
+    </a>
   </div>
 
 </main>
 
 <footer class="wrap">
+  <a href="../">Home</a>
+  <span class="dot">·</span>
+  <a href="../about/">About</a>
+  <span class="dot">·</span>
   <a href="https://vivacious-soap-592.notion.site/Privacy-Policy-cf30595282ed82fe9cd601ae1f3ed9cd">Privacy</a>
   <span class="dot">·</span>
   <a href="https://vivacious-soap-592.notion.site/Terms-of-Service-for-Presence-3a60595282ed80eb8964f9862896e012">Terms</a>
@@ -244,140 +218,5 @@
   <a href="mailto:support@presenceapp.co">Support</a>
 </footer>
 
-<script>
-(function () {
-  var shots = document.querySelectorAll('.shot');
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !('IntersectionObserver' in window)) {
-    for (var i = 0; i < shots.length; i++) shots[i].classList.add('in');
-    return;
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-  for (var j = 0; j < shots.length; j++) io.observe(shots[j]);
-
-  // Safety net: if anything is still hidden after 4s — observer never fired,
-  // a browser quirk, images that failed to lay out — show it anyway. A blank
-  // page below the fold is far worse than a missed animation.
-  setTimeout(function () {
-    for (var k = 0; k < shots.length; k++) shots[k].classList.add('in');
-  }, 4000);
-})();
-</script>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script>
-(function () {
-  var SUPABASE_URL = 'https://vvsolgfoyrydqgtiufsb.supabase.co';
-  // Publishable key. Safe in a public page: it only grants what row-level
-  // security allows, and the same key already ships inside the iOS app.
-  var SUPABASE_KEY = 'sb_publishable_x8AkMNFHY7pdWm5Azw-iAA_QyQjGMwe';
-
-  var panel     = document.getElementById('panel');
-  var card      = document.getElementById('card');
-  var title     = document.getElementById('panelTitle');
-  var body      = document.getElementById('panelBody');
-  var resetForm = document.getElementById('resetForm');
-  var marketing = document.getElementById('marketing');
-  var msg       = document.getElementById('msg');
-
-  // Supabase sends tokens either in the hash (implicit) or as ?code= (PKCE),
-  // and errors always in the hash. Read both before supabase-js clears them.
-  var hash  = new URLSearchParams((location.hash || '').replace(/^#/, ''));
-  var query = new URLSearchParams(location.search);
-  var type  = hash.get('type')  || query.get('type');
-  var code  = query.get('code');
-  var errDesc = hash.get('error_description') || query.get('error_description');
-  var hasAuth = !!(type || code || errDesc || hash.get('access_token'));
-
-  if (!hasAuth) return;            // ordinary visit — just show the landing page
-
-  panel.style.display = 'block';
-  marketing.style.display = 'none';
-
-  function show(state, heading, text) {
-    card.className = 'card' + (state ? ' ' + state : '');
-    title.textContent = heading;
-    body.textContent  = text;
-  }
-
-  if (errDesc) {
-    show('bad', 'That link has expired',
-         errDesc.replace(/\+/g, ' ') + ' Request a new email from the app and try again.');
-    marketing.style.display = '';
-    return;
-  }
-
-  if (typeof window.supabase === 'undefined') {
-    show('bad', "Couldn't load", 'Please refresh the page, or open the app and try again.');
-    marketing.style.display = '';
-    return;
-  }
-
-  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-    auth: { detectSessionInUrl: true, persistSession: false, autoRefreshToken: false }
-  });
-
-  function ready() {
-    // PKCE links arrive as ?code= and must be exchanged explicitly.
-    if (code) return sb.auth.exchangeCodeForSession(code).then(function (r) { return r.data && r.data.session; });
-    return sb.auth.getSession().then(function (r) { return r.data && r.data.session; });
-  }
-
-  ready().then(function (session) {
-    if (!session) {
-      show('bad', 'This link is no longer valid',
-           'It may have already been used or expired. Open Presence and request a new one.');
-      marketing.style.display = '';
-      return;
-    }
-
-    if (type === 'recovery') {
-      show('', 'Choose a new password', 'Set a new password for ' + (session.user.email || 'your account') + '.');
-      resetForm.style.display = 'block';
-      return;
-    }
-
-    // signup / email_change / magiclink — the address is now verified.
-    show('ok', "You're all set",
-         'Your email is confirmed. Open Presence on your phone and sign in.');
-    marketing.style.display = '';
-  }).catch(function () {
-    show('bad', 'Something went wrong', 'Open Presence and request a new email.');
-    marketing.style.display = '';
-  });
-
-  document.getElementById('save').addEventListener('click', function () {
-    var pw  = document.getElementById('pw').value;
-    var pw2 = document.getElementById('pw2').value;
-    var btn = this;
-
-    msg.className = 'msg';
-    if (pw.length < 8)  { msg.className = 'msg err'; msg.textContent = 'Use at least 8 characters.'; return; }
-    if (pw !== pw2)     { msg.className = 'msg err'; msg.textContent = "Those don't match."; return; }
-
-    btn.disabled = true;
-    btn.textContent = 'Saving…';
-    msg.textContent = '';
-
-    sb.auth.updateUser({ password: pw }).then(function (r) {
-      if (r.error) {
-        btn.disabled = false;
-        btn.textContent = 'Set new password';
-        msg.className = 'msg err';
-        msg.textContent = r.error.message;
-        return;
-      }
-      resetForm.style.display = 'none';
-      show('ok', 'Password changed',
-           'Open Presence on your phone and sign in with your new password.');
-      marketing.style.display = '';
-    });
-  });
-})();
-</script>
 </body>
 </html>
