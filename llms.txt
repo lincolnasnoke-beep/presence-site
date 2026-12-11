@@ -46,5 +46,6 @@ iPhone only. No web or Android version.
 - Home: https://presenceapp.co/
 - Pricing: https://presenceapp.co/pricing/
 - About: https://presenceapp.co/about/
+- Why nobody tells you how you come across: https://presenceapp.co/speaking-feedback/
 - App Store: https://apps.apple.com/app/apple-store/id6795690979
 - Support: support@presenceapp.co
