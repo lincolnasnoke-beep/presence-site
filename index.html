@@ -82,6 +82,9 @@
     will-change:opacity, transform;
   }
   .shot.in{opacity:1;transform:none}
+  /* The first shot sits at the fold. Revealing it on scroll means the fold
+     looks empty on open, which is the opposite of what it is for. */
+  .shot.eager{opacity:1;transform:none}
   .shot img{
     width:100%;height:auto;display:block;
     /* the panels carry two background tones, so a flat page colour would seam.
@@ -134,6 +137,21 @@
   nav.top a:hover,nav.top a:focus{color:var(--cream2);border-bottom-color:var(--gold-dim)}
   .hero-who{color:var(--cream3);margin-top:16px;font-size:14px;max-width:30em;margin-inline:auto}
   .second{display:inline-block;margin-top:18px;font-size:14px;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:2px}
+
+  /* The hero is followed by a screenshot whose dark background is nearly the
+     page colour, with a feathered top edge — so on a phone the fold reads as
+     the end of the page. This hairline marks the boundary and drifts downward
+     to show there is more. */
+  .cue{display:flex;justify-content:center;margin-top:30px;padding-bottom:2px}
+  .cue i{
+    display:block;width:1px;height:44px;
+    background:linear-gradient(to bottom,transparent,var(--gold-dim) 45%,transparent);
+    animation:cuedrift 2.6s ease-in-out infinite
+  }
+  @keyframes cuedrift{
+    0%,100%{opacity:.28;transform:translateY(-7px) scaleY(.92)}
+    50%    {opacity:1;  transform:translateY(7px)  scaleY(1)}
+  }
 
   /* ── pricing tiers ─────────────────────────── */
   .tiergroup{margin-top:28px}
@@ -188,6 +206,7 @@
     transform:translateY(-50%);height:44px
   }
   @media (prefers-reduced-motion:reduce){
+    .cue i{animation:none;opacity:.55}
     .shot{opacity:1;transform:none;transition:none}
     html{scroll-behavior:auto}
   }
@@ -266,6 +285,7 @@
   </a>
   <span class="free">Free: one scored session a month. Then $7.99/mo · iPhone</span>
   <a class="second" href="#pricing">Or see what it costs first →</a>
+  <div class="cue" aria-hidden="true"><i></i></div>
 </header>
 
 <main>
@@ -274,7 +294,7 @@
 
   <div id="marketing">
 
-    <figure class="shot"><img src="shots/01.jpg" srcset="shots/01.jpg 603w, shots/01@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Presence home screen with an overall score of 84" loading="lazy" width="560" height="1218"></figure>
+    <figure class="shot eager"><img src="shots/01.jpg" srcset="shots/01.jpg 603w, shots/01@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Presence home screen with an overall score of 84" loading="lazy" width="560" height="1218"></figure>
     <figure class="shot"><img src="shots/02.jpg" srcset="shots/02.jpg 603w, shots/02@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Score breakdown across six delivery metrics" loading="lazy" width="560" height="1218"></figure>
 
     <section class="wrap" id="metrics">
