@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- HeyCatch analytics -->
+<script type="module">
+  import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.6';
+  analytics.init({
+    projectKey: 'hck_pk_SZ_6ngGnvXXwtXp4xJ4AhJy4hh5Of-30',
+    install: { framework: 'web', agent: 'claude-code' },
+    site: 'landing',
+    requestBatching: false,
+  });
+</script>
 <title>About — Presence</title>
 <meta name="description" content="Presence is built and run by one person. What it is, why it exists, and what happens to your recordings.">
 <meta property="og:title" content="About — Presence">
