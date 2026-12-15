@@ -14,6 +14,16 @@
   })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- HeyCatch analytics -->
+<script type="module">
+  import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.6';
+  analytics.init({
+    projectKey: 'hck_pk_SZ_6ngGnvXXwtXp4xJ4AhJy4hh5Of-30',
+    install: { framework: 'web', agent: 'claude-code' },
+    site: 'landing',
+    requestBatching: false,
+  });
+</script>
 <title>Presence — AI Speech Coach for Practice Talks (iPhone)</title>
 <meta name="description" content="Record a practice talk. Presence scores six things that decide whether people believe you, and tells you which one to fix first.">
 <meta property="og:title" content="Presence — AI Speech Coach">
