@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- HeyCatch analytics -->
 <script type="module">
   import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.6';
@@ -13,17 +14,20 @@
     requestBatching: false,
   });
 </script>
-<title>Why nobody tells you how you come across — Presence</title>
+<title>Nobody Is Going to Tell You How You Come Across — Presence</title>
 <meta name="description" content="You did great is the only feedback most people ever get. Here is what is actually being judged when you speak, why you cannot see it yourself, and what a number does that an opinion cannot.">
 <meta property="og:title" content="Why nobody tells you how you come across">
 <meta property="og:description" content="You did great is the only feedback most people ever get. Here is what is actually being judged when you speak.">
+<meta property="og:site_name" content="Presence">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://presenceapp.co/speaking-feedback/">
-<meta property="og:image" content="https://presenceapp.co/shots/01@2x.jpg">
+<meta property="og:image" content="https://presenceapp.co/shots/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Why nobody tells you how you come across">
 <meta name="twitter:description" content="You did great is the only feedback most people ever get.">
-<meta name="twitter:image" content="https://presenceapp.co/shots/01@2x.jpg">
+<meta name="twitter:image" content="https://presenceapp.co/shots/og.jpg">
 <meta name="theme-color" content="#1a1814">
 <link rel="canonical" href="https://presenceapp.co/speaking-feedback/">
 <link rel="icon" href="../shots/icon.png">
@@ -37,6 +41,11 @@
     --gold:#c8a96e; --gold-deep:#bb9a5c; --gold-dim:#6b5b3c;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  /* Under the footer CTA only - never beside the hero button. Framed as
+     "see it working" so the click is for the videos, not the profile. */
+  .social{margin-top:18px;font-size:13.5px;color:var(--cream3)}
+  .social a{color:var(--cream2);text-decoration:none;border-bottom:1px solid var(--gold-dim)}
+  .social a:hover,.social a:focus{color:var(--cream);border-bottom-color:var(--gold)}
   html{-webkit-text-size-adjust:100%;background:var(--ink);scroll-behavior:smooth}
   body{
     background:var(--ink);color:var(--cream);
@@ -78,6 +87,54 @@
   }
   @media (max-width:420px){h1{font-size:30px}h2{font-size:23px}}
 </style>
+<!-- Authorship + entity markup. One Organization @id for the whole site. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://presenceapp.co/#org",
+      "name": "Presence",
+      "url": "https://presenceapp.co/",
+      "logo": "https://presenceapp.co/shots/icon.png",
+      "email": "support@presenceapp.co",
+      "founder": { "@id": "https://presenceapp.co/about/#lincoln" },
+      "sameAs": [
+        "https://apps.apple.com/app/apple-store/id6795690979",
+        "https://www.tiktok.com/@presencescore",
+        "https://www.instagram.com/presencescore",
+        "https://www.youtube.com/@presencescore",
+        "https://x.com/presencescore",
+        "https://www.reddit.com/user/presencescore"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://presenceapp.co/speaking-feedback/#article",
+      "headline": "Nobody is going to tell you how you come across",
+      "description": "What is actually being judged when you speak, why you cannot see it yourself, and what a number does that an opinion cannot.",
+      "url": "https://presenceapp.co/speaking-feedback/",
+      "mainEntityOfPage": { "@id": "https://presenceapp.co/speaking-feedback/#article" },
+      "image": "https://presenceapp.co/shots/og.jpg",
+      "author": { "@id": "https://presenceapp.co/about/#lincoln" },
+      "publisher": { "@id": "https://presenceapp.co/#org" },
+      "isPartOf": { "@id": "https://presenceapp.co/#website" },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-17"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://presenceapp.co/about/#lincoln",
+      "name": "Lincoln Snoke",
+      "description": "Builds and runs Presence",
+      "image": "https://presenceapp.co/shots/founder.jpg",
+      "url": "https://presenceapp.co/about/",
+      "worksFor": { "@id": "https://presenceapp.co/#org" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -227,7 +284,8 @@
       Download on the App&nbsp;Store
     </a>
     <span class="free">One free session a month &middot; iPhone &middot; your video is deleted after scoring</span>
-  </div>
+        <p class="social">See it working on <a href="https://www.tiktok.com/@presencescore" target="_blank" rel="noopener">TikTok</a><span class="dot">&middot;</span><a href="https://www.instagram.com/presencescore" target="_blank" rel="noopener">Instagram</a></p>
+</div>
 
 </main>
 

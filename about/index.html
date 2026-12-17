@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- HeyCatch analytics -->
 <script type="module">
   import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.6';
@@ -13,17 +14,20 @@
     requestBatching: false,
   });
 </script>
-<title>About — Presence</title>
+<title>About Presence — Who Builds the AI Speech Coach</title>
 <meta name="description" content="Presence is built and run by one person. What it is, why it exists, and what happens to your recordings.">
 <meta property="og:title" content="About — Presence">
 <meta property="og:description" content="Presence is built and run by one person. What it is, why it exists, and what happens to your recordings.">
+<meta property="og:site_name" content="Presence">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://presenceapp.co/about/">
-<meta property="og:image" content="https://presenceapp.co/shots/01@2x.jpg">
+<meta property="og:image" content="https://presenceapp.co/shots/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About — Presence">
 <meta name="twitter:description" content="Presence is built and run by one person.">
-<meta name="twitter:image" content="https://presenceapp.co/shots/01@2x.jpg">
+<meta name="twitter:image" content="https://presenceapp.co/shots/og.jpg">
 <meta name="theme-color" content="#1a1814">
 <link rel="canonical" href="https://presenceapp.co/about/">
 <link rel="icon" href="../shots/icon.png">
@@ -37,6 +41,14 @@
     --gold:#c8a96e; --gold-deep:#bb9a5c; --gold-dim:#6b5b3c;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  /* Under the footer CTA only - never beside the hero button. Framed as
+     "see it working" so the click is for the videos, not the profile. */
+  .social{margin-top:18px;font-size:13.5px;color:var(--cream3)}
+  .social a{color:var(--cream2);text-decoration:none;border-bottom:1px solid var(--gold-dim)}
+  .social a:hover,.social a:focus{color:var(--cream);border-bottom-color:var(--gold)}
+  /* the <picture> wrapper must not become a layout box of its own,
+     or width:100% on the shots and margin:0 auto on the portrait break */
+  picture{display:contents}
   html{-webkit-text-size-adjust:100%;background:var(--ink)}
   body{
     background:var(--ink);color:var(--cream);
@@ -76,12 +88,55 @@
   }
   @media (max-width:420px){h1{font-size:29px}h2{font-size:22px}}
 </style>
+<!-- Authorship + entity markup. One Organization @id for the whole site. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://presenceapp.co/#org",
+      "name": "Presence",
+      "url": "https://presenceapp.co/",
+      "logo": "https://presenceapp.co/shots/icon.png",
+      "email": "support@presenceapp.co",
+      "founder": { "@id": "https://presenceapp.co/about/#lincoln" },
+      "sameAs": [
+        "https://apps.apple.com/app/apple-store/id6795690979",
+        "https://www.tiktok.com/@presencescore",
+        "https://www.instagram.com/presencescore",
+        "https://www.youtube.com/@presencescore",
+        "https://x.com/presencescore",
+        "https://www.reddit.com/user/presencescore"
+      ]
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://presenceapp.co/about/#page",
+      "url": "https://presenceapp.co/about/",
+      "name": "About Presence",
+      "isPartOf": { "@id": "https://presenceapp.co/#website" },
+      "about": { "@id": "https://presenceapp.co/#org" },
+      "mainEntity": { "@id": "https://presenceapp.co/about/#lincoln" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://presenceapp.co/about/#lincoln",
+      "name": "Lincoln Snoke",
+      "description": "Builds and runs Presence",
+      "image": "https://presenceapp.co/shots/founder.jpg",
+      "url": "https://presenceapp.co/about/",
+      "worksFor": { "@id": "https://presenceapp.co/#org" }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
 <header class="wrap">
   <a class="wordmark" href="../">Presence</a>
-  <img class="portrait" src="../shots/founder.jpg" alt="Lincoln Snoke" width="96" height="96">
+  <picture><source type="image/webp" srcset="../shots/founder.webp"><img class="portrait" src="../shots/founder.jpg" alt="Lincoln Snoke" width="96" height="96"></picture>
   <h1>About Presence</h1>
 </header>
 
@@ -142,7 +197,8 @@
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.5zM14.2 5.3c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
       Download on the App&nbsp;Store
     </a>
-  </div>
+        <p class="social">See it working on <a href="https://www.tiktok.com/@presencescore" target="_blank" rel="noopener">TikTok</a><span class="dot">&middot;</span><a href="https://www.instagram.com/presencescore" target="_blank" rel="noopener">Instagram</a></p>
+</div>
 
 </main>
 

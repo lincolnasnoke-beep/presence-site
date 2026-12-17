@@ -14,6 +14,7 @@
   })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- HeyCatch analytics -->
 <script type="module">
   import { analytics } from 'https://esm.sh/@heycatch/sdk@0.8.6';
@@ -24,17 +25,20 @@
     requestBatching: false,
   });
 </script>
-<title>Presence — AI Speech Coach for Practice Talks (iPhone)</title>
+<title>Presence — AI Speech Coach: What You Actually Sound Like</title>
 <meta name="description" content="Record a practice talk. Presence scores six things that decide whether people believe you, and tells you which one to fix first.">
 <meta property="og:title" content="Presence — AI Speech Coach">
 <meta property="og:description" content="Find out what you actually sound like. Six metrics, real numbers, on any talk you record.">
+<meta property="og:site_name" content="Presence">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://presenceapp.co/">
-<meta property="og:image" content="https://presenceapp.co/shots/01@2x.jpg">
+<meta property="og:image" content="https://presenceapp.co/shots/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Presence — AI Speech Coach">
 <meta name="twitter:description" content="Find out what you actually sound like. Six metrics, real numbers, on any talk you record.">
-<meta name="twitter:image" content="https://presenceapp.co/shots/01@2x.jpg">
+<meta name="twitter:image" content="https://presenceapp.co/shots/og.jpg">
 <link rel="canonical" href="https://presenceapp.co/">
 <meta name="theme-color" content="#1a1814">
 <link rel="icon" href="shots/icon.png">
@@ -53,6 +57,14 @@
     --success:#9ecfab; --success-bg:#1f3326;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  /* Under the footer CTA only - never beside the hero button. Framed as
+     "see it working" so the click is for the videos, not the profile. */
+  .social{margin-top:18px;font-size:13.5px;color:var(--cream3)}
+  .social a{color:var(--cream2);text-decoration:none;border-bottom:1px solid var(--gold-dim)}
+  .social a:hover,.social a:focus{color:var(--cream);border-bottom-color:var(--gold)}
+  /* the <picture> wrapper must not become a layout box of its own,
+     or width:100% on the shots and margin:0 auto on the portrait break */
+  picture{display:contents}
   html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--ink)}
   body{
     background:var(--ink); color:var(--cream);
@@ -235,10 +247,28 @@
       "name": "Presence",
       "url": "https://presenceapp.co/",
       "logo": "https://presenceapp.co/shots/icon.png",
-      "email": "support@presenceapp.co"
+      "email": "support@presenceapp.co",
+      "founder": { "@id": "https://presenceapp.co/about/#lincoln" },
+      "sameAs": [
+        "https://apps.apple.com/app/apple-store/id6795690979",
+        "https://www.tiktok.com/@presencescore",
+        "https://www.instagram.com/presencescore",
+        "https://www.youtube.com/@presencescore",
+        "https://x.com/presencescore",
+        "https://www.reddit.com/user/presencescore"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://presenceapp.co/#website",
+      "url": "https://presenceapp.co/",
+      "name": "Presence",
+      "publisher": { "@id": "https://presenceapp.co/#org" },
+      "inLanguage": "en"
     },
     {
       "@type": "MobileApplication",
+      "@id": "https://presenceapp.co/#app",
       "name": "Presence \u2014 AI Speech Coach",
       "operatingSystem": "iOS",
       "applicationCategory": "EducationalApplication",
@@ -304,8 +334,8 @@
 
   <div id="marketing">
 
-    <figure class="shot eager"><img src="shots/01.jpg" srcset="shots/01.jpg 603w, shots/01@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Presence home screen with an overall score of 84" loading="lazy" width="560" height="1218"></figure>
-    <figure class="shot"><img src="shots/02.jpg" srcset="shots/02.jpg 603w, shots/02@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Score breakdown across six delivery metrics" loading="lazy" width="560" height="1218"></figure>
+    <figure class="shot eager"><picture><source type="image/webp" srcset="shots/01.webp 603w, shots/01@2x.webp 1206w" sizes="(max-width: 432px) 100vw, 402px"><img src="shots/01.jpg" srcset="shots/01.jpg 603w, shots/01@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Presence home screen with an overall score of 84" loading="eager" fetchpriority="high" width="560" height="1218"></picture></figure>
+    <figure class="shot"><picture><source type="image/webp" srcset="shots/02.webp 603w, shots/02@2x.webp 1206w" sizes="(max-width: 432px) 100vw, 402px"><img src="shots/02.jpg" srcset="shots/02.jpg 603w, shots/02@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Score breakdown across six delivery metrics" loading="lazy" width="560" height="1218"></picture></figure>
 
     <section class="wrap" id="metrics">
       <h2>Six things, scored every time.</h2>
@@ -327,7 +357,7 @@
       </ul>
     </section>
 
-    <figure class="shot"><img src="shots/03.jpg" srcset="shots/03.jpg 603w, shots/03@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="A practice drill in the app" loading="lazy" width="560" height="1218"></figure>
+    <figure class="shot"><picture><source type="image/webp" srcset="shots/03.webp 603w, shots/03@2x.webp 1206w" sizes="(max-width: 432px) 100vw, 402px"><img src="shots/03.jpg" srcset="shots/03.jpg 603w, shots/03@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="A practice drill in the app" loading="lazy" width="560" height="1218"></picture></figure>
 
     <section class="wrap" id="how">
       <h2>How it works</h2>
@@ -338,7 +368,7 @@
       </ol>
     </section>
 
-    <figure class="shot"><img src="shots/04.jpg" srcset="shots/04.jpg 603w, shots/04@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Progress chart showing scores over time" loading="lazy" width="560" height="1218"></figure>
+    <figure class="shot"><picture><source type="image/webp" srcset="shots/04.webp 603w, shots/04@2x.webp 1206w" sizes="(max-width: 432px) 100vw, 402px"><img src="shots/04.jpg" srcset="shots/04.jpg 603w, shots/04@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Progress chart showing scores over time" loading="lazy" width="560" height="1218"></picture></figure>
     <section class="wrap" id="teams">
       <h2>See where your team is weakest.</h2>
       <p class="sub">
@@ -349,7 +379,7 @@
       </p>
     </section>
 
-    <figure class="shot"><img src="shots/05.jpg" srcset="shots/05.jpg 603w, shots/05@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Team dashboard showing where a team is weakest" loading="lazy" width="560" height="1218"></figure>
+    <figure class="shot"><picture><source type="image/webp" srcset="shots/05.webp 603w, shots/05@2x.webp 1206w" sizes="(max-width: 432px) 100vw, 402px"><img src="shots/05.jpg" srcset="shots/05.jpg 603w, shots/05@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Team dashboard showing where a team is weakest" loading="lazy" width="560" height="1218"></picture></figure>
 
     <section class="wrap" id="pricing">
       <h2>What it costs</h2>
@@ -470,8 +500,8 @@
       <div class="pull">
         <h2>Who made this</h2>
         <div class="wholine">
-          <img class="portrait" src="shots/founder.jpg" alt="Lincoln Snoke"
-               width="76" height="76" loading="lazy">
+          <picture><source type="image/webp" srcset="shots/founder.webp"><img class="portrait" src="shots/founder.jpg" alt="Lincoln Snoke"
+               width="76" height="76" loading="lazy"></picture>
           <div>
             <b>Lincoln Snoke</b>
             <span>Builds and runs Presence</span>
@@ -497,7 +527,8 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.5zM14.2 5.3c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
         Download on the App&nbsp;Store
       </a>
-    </div>
+          <p class="social">See it working on <a href="https://www.tiktok.com/@presencescore" target="_blank" rel="noopener">TikTok</a><span class="dot">&middot;</span><a href="https://www.instagram.com/presencescore" target="_blank" rel="noopener">Instagram</a></p>
+</div>
 
   </div>
 
