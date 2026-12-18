@@ -15,7 +15,7 @@
   });
 </script>
 <title>Plans and Pricing — Presence AI Speech Coach</title>
-<meta name="description" content="Presence costs nothing for one scored session a month. Unlimited is $7.99/mo or $59.99/yr. Team plans start at $29.99/mo for 5 seats. All billed through the App Store.">
+<meta name="description" content="One scored session a month is free. Unlimited is $7.99/mo or $59.99/yr, and team plans start at $29.99/mo for 5 seats. Apple does the billing.">
 <meta property="og:title" content="Plans and pricing — Presence">
 <meta property="og:description" content="One free session a month. Unlimited from $7.99/mo. Team plans from $29.99/mo.">
 <meta property="og:site_name" content="Presence">
@@ -41,6 +41,10 @@
     --gold:#c8a96e; --gold-deep:#bb9a5c; --gold-dim:#6b5b3c;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  /* prose links in the body copy - the pages had none before, so these
+     fell back to default browser blue */
+  main p a,main li a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--gold-dim)}
+  main p a:hover,main p a:focus,main li a:hover,main li a:focus{border-bottom-color:var(--gold)}
   /* Under the footer CTA only - never beside the hero button. Framed as
      "see it working" so the click is for the videos, not the profile. */
   .social{margin-top:18px;font-size:13.5px;color:var(--cream3)}
@@ -245,7 +249,7 @@
 
   <section class="wrap">
     <h2>What changes between plans</h2>
-    <p>Everything below is the same on every plan except where a row says otherwise. The only thing the free plan limits is how often you can score a talk.</p>
+    <p>Everything below is the same on every plan except where a row says otherwise. The only thing the free plan limits is how often you can score a talk. <a href="../speaking-feedback/">What the six metrics measure</a> does not change between plans.</p>
     <div class="matrixwrap">
       <table class="matrix">
         <thead>
@@ -305,7 +309,7 @@
       </div>
       <div>
         <b>Do you keep my recordings?</b>
-        <p>No. Each session is analysed and the video is discarded once the score is written. Nothing is stored and nothing is used to train anything.</p>
+        <p>No. Each session is analysed and the video is discarded once the score is written. Nothing is stored and nothing is used to train anything. More on <a href="../about/">who builds Presence and what happens to your recordings</a>.</p>
       </div>
     </div>
   </section>

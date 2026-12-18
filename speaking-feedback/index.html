@@ -15,7 +15,7 @@
   });
 </script>
 <title>Nobody Is Going to Tell You How You Come Across — Presence</title>
-<meta name="description" content="You did great is the only feedback most people ever get. Here is what is actually being judged when you speak, why you cannot see it yourself, and what a number does that an opinion cannot.">
+<meta name="description" content="Why nobody tells you how you come across, the six things people are actually judging when you speak, and what a number does that an opinion cannot.">
 <meta property="og:title" content="Why nobody tells you how you come across">
 <meta property="og:description" content="You did great is the only feedback most people ever get. Here is what is actually being judged when you speak.">
 <meta property="og:site_name" content="Presence">
@@ -41,6 +41,10 @@
     --gold:#c8a96e; --gold-deep:#bb9a5c; --gold-dim:#6b5b3c;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  /* prose links in the body copy - the pages had none before, so these
+     fell back to default browser blue */
+  main p a,main li a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--gold-dim)}
+  main p a:hover,main p a:focus,main li a:hover,main li a:focus{border-bottom-color:var(--gold)}
   /* Under the footer CTA only - never beside the hero button. Framed as
      "see it working" so the click is for the videos, not the profile. */
   .social{margin-top:18px;font-size:13.5px;color:var(--cream3)}
@@ -117,7 +121,7 @@
       "url": "https://presenceapp.co/speaking-feedback/",
       "mainEntityOfPage": { "@id": "https://presenceapp.co/speaking-feedback/#article" },
       "image": "https://presenceapp.co/shots/og.jpg",
-      "author": { "@id": "https://presenceapp.co/about/#lincoln" },
+      "author": { "@id": "https://presenceapp.co/about/#lincoln", "@type": "Person", "name": "Lincoln Snoke" },
       "publisher": { "@id": "https://presenceapp.co/#org" },
       "isPartOf": { "@id": "https://presenceapp.co/#website" },
       "datePublished": "2026-12-11",
@@ -150,7 +154,7 @@
 <main>
 
   <section class="wrap">
-    <h2>Why the feedback never comes</h2>
+    <h2>Why doesn&rsquo;t anyone tell you how you came across?</h2>
     <p>
       It is not that people don&rsquo;t notice. They notice that you said &ldquo;um&rdquo; forty
       times, that you rocked side to side the whole way through, that you never
@@ -166,10 +170,10 @@
   </section>
 
   <section class="wrap">
-    <h2>And watching it back doesn&rsquo;t fix it</h2>
+    <h2>Doesn&rsquo;t watching yourself back fix it?</h2>
     <p>
-      The obvious answer is to film yourself. The problem is that you are the worst
-      possible audience for your own talk: you already know what you meant to say,
+      No &mdash; because you are the worst possible audience for your own talk.
+          Filming yourself is the obvious move, but you already know what you meant to say,
       so your brain quietly fills in the clarity that wasn&rsquo;t there.
     </p>
     <p>
@@ -185,7 +189,7 @@
   </section>
 
   <section class="wrap">
-    <h2>What is actually being judged</h2>
+    <h2>What are people actually judging when you speak?</h2>
     <p>
       Six things, and each one fails in more than one direction. Knowing <em>which</em>
       direction is most of the work, because the fix for one is often the exact
@@ -253,7 +257,7 @@
   </section>
 
   <section class="wrap">
-    <h2>What a number does that an opinion can&rsquo;t</h2>
+    <h2>What does a number do that an opinion can&rsquo;t?</h2>
     <p>
       &ldquo;You seemed a bit rushed&rdquo; is unfalsifiable and unactionable. <em>174 words a
       minute, up from 151 last time</em> is neither. You can work on it, and you can
@@ -275,6 +279,39 @@
       </p>
     </div>
   </section>
+
+    <section class="wrap">
+      <h2>What do you actually get back?</h2>
+      <p>
+        Six numbers and an overall score, then a single drill aimed at whichever metric
+        came back weakest &mdash; picked from a library of 39, each one written for a
+        specific way one of the six goes wrong. Not a report to read. One thing to do
+        before the next time you speak.
+      </p>
+      <p>
+        The video is discarded once the score is written, so nothing accumulates on any
+        server &mdash; <a href="../about/">what happens to your recordings</a> is set out
+        in full on the about page. The <a href="../pricing/">free tier is one scored
+        session a month</a>, which is enough to find out whether any of this is true of
+        you.
+      </p>
+    </section>
+
+    <section class="wrap">
+      <h2>Does it work if English isn&rsquo;t your first language?</h2>
+      <p>
+        Partly, and it is worth knowing which part. Four of the six &mdash; eye contact,
+        posture, hand gestures and facial energy &mdash; are measured from the video
+        frames, and they do not care what language you are speaking.
+      </p>
+      <p>
+        The other two do. Filler words are counted against an English list &mdash;
+        <em>um</em>, <em>uh</em>, <em>er</em>, <em>erm</em> and the rest &mdash; so a
+        hesitation sound that is not on that list is not counted at all. The pace
+        thresholds are English-speaking norms too. If you present in another language,
+        read those two numbers as rough and the other four as real.
+      </p>
+    </section>
 
   <div class="closer wrap">
     <h2>Find out which one you do.</h2>

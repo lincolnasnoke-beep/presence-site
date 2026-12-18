@@ -15,7 +15,7 @@
   });
 </script>
 <title>About Presence — Who Builds the AI Speech Coach</title>
-<meta name="description" content="Presence is built and run by one person. What it is, why it exists, and what happens to your recordings.">
+<meta name="description" content="Presence is built and run by one person, Lincoln Snoke. What the app does, what it deliberately is not, and what happens to your recordings.">
 <meta property="og:title" content="About — Presence">
 <meta property="og:description" content="Presence is built and run by one person. What it is, why it exists, and what happens to your recordings.">
 <meta property="og:site_name" content="Presence">
@@ -41,6 +41,10 @@
     --gold:#c8a96e; --gold-deep:#bb9a5c; --gold-dim:#6b5b3c;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  /* prose links in the body copy - the pages had none before, so these
+     fell back to default browser blue */
+  main p a,main li a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--gold-dim)}
+  main p a:hover,main p a:focus,main li a:hover,main li a:focus{border-bottom-color:var(--gold)}
   /* Under the footer CTA only - never beside the hero button. Framed as
      "see it working" so the click is for the videos, not the profile. */
   .social{margin-top:18px;font-size:13.5px;color:var(--cream3)}
@@ -111,7 +115,7 @@
       ]
     },
     {
-      "@type": "AboutPage",
+      "@type": ["WebPage", "AboutPage"],
       "@id": "https://presenceapp.co/about/#page",
       "url": "https://presenceapp.co/about/",
       "name": "About Presence",
@@ -151,7 +155,8 @@
       It records a practice talk, or takes one you have already filmed, and scores
       eye contact, filler words, speaking pace, posture, hand gestures and facial
       energy. Then it tells you which single one to work on, and gives you a drill
-      for it. That is the whole product.
+      for it. That is the whole product. <a href="../pricing/">What each plan costs and includes</a>
+      is on its own page.
     </p>
   </section>
 
@@ -162,14 +167,13 @@
       investors, and no support queue &mdash; the address at the bottom of this page
       comes to me, and I answer it.
     </p>
-    <!-- Add a real profile link once you decide which account is the public one:
-         <p>You can find me at <a href="URL">@handle</a>.</p> -->
   </section>
 
   <section class="wrap">
     <h2>What it deliberately isn&rsquo;t</h2>
     <p>
-      Presence measures delivery habits. It has no opinion on whether your argument
+      Presence measures <a href="../speaking-feedback/">six delivery habits, and the ways
+      each one goes wrong</a>. It has no opinion on whether your argument
       was any good, whether your slides work, or whether you read the room right. It
       will not replace a coach, and it is not trying to. It is for the reps in
       between &mdash; the part nobody watches, where you have no idea if you are
