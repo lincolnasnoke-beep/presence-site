@@ -2,17 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>
-  // Supabase auth links may still be configured to land on "/". Hand them to
-  // /auth/ with the token intact; the recovery UI lives there, not here.
-  (function () {
-    var h = location.hash || '', q = location.search || '';
-    if (/access_token=|refresh_token=|type=recovery|error_code=|error_description=/.test(h)
-     || /[?&](code|token_hash|type|error|error_code|error_description)=/.test(q)) {
-      location.replace('/auth/' + q + h);
-    }
-  })();
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- HeyCatch analytics -->
@@ -25,218 +14,84 @@
     requestBatching: false,
   });
 </script>
-<title>Presence — AI Speech Coach: What You Actually Sound Like</title>
-<meta name="description" content="Record a practice talk. Presence scores six things that decide whether people believe you, and tells you which one to fix first.">
-<meta property="og:title" content="Presence — AI Speech Coach">
-<meta property="og:description" content="Find out what you actually sound like. Six metrics, real numbers, on any talk you record.">
+<title>Nobody Is Going to Tell You How You Come Across — Presence</title>
+<meta name="description" content="Why nobody tells you how you come across, the six things people are actually judging when you speak, and what a number does that an opinion cannot.">
+<meta property="og:title" content="Why nobody tells you how you come across">
+<meta property="og:description" content="You did great is the only feedback most people ever get. Here is what is actually being judged when you speak.">
 <meta property="og:site_name" content="Presence">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://presenceapp.co/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://presenceapp.co/speaking-feedback/">
 <meta property="og:image" content="https://presenceapp.co/shots/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Presence — AI Speech Coach">
-<meta name="twitter:description" content="Find out what you actually sound like. Six metrics, real numbers, on any talk you record.">
+<meta name="twitter:title" content="Why nobody tells you how you come across">
+<meta name="twitter:description" content="You did great is the only feedback most people ever get.">
 <meta name="twitter:image" content="https://presenceapp.co/shots/og.jpg">
-<link rel="canonical" href="https://presenceapp.co/">
 <meta name="theme-color" content="#1a1814">
-<link rel="icon" href="shots/icon.png">
+<link rel="canonical" href="https://presenceapp.co/speaking-feedback/">
+<link rel="icon" href="../shots/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* sampled from the App Store panels so the page and the artwork are the same material */
-    --ink:#1a1814;        /* panel base */
-    --ink-raised:#262320; /* the lighter shape inside the panels */
-    --line:#2e2a25;
+    --ink:#1a1814; --ink-raised:#262320; --line:#2e2a25;
     --cream:#faf8f4; --cream2:#c9c3ba; --cream3:#8d877e;
     --gold:#c8a96e; --gold-deep:#bb9a5c; --gold-dim:#6b5b3c;
-    --error:#e39a98; --error-bg:#3a2321;
-    --success:#9ecfab; --success-bg:#1f3326;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  /* prose links in the body copy - the pages had none before, so these
+     fell back to default browser blue */
+  main p a,main li a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--gold-dim)}
+  main p a:hover,main p a:focus,main li a:hover,main li a:focus{border-bottom-color:var(--gold)}
   /* Under the footer CTA only - never beside the hero button. Framed as
      "see it working" so the click is for the videos, not the profile. */
   .social{margin-top:18px;font-size:13.5px;color:var(--cream3)}
   .social a{color:var(--cream2);text-decoration:none;border-bottom:1px solid var(--gold-dim)}
   .social a:hover,.social a:focus{color:var(--cream);border-bottom-color:var(--gold)}
-  /* the <picture> wrapper must not become a layout box of its own,
-     or width:100% on the shots and margin:0 auto on the portrait break */
-  picture{display:contents}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--ink)}
+  html{-webkit-text-size-adjust:100%;background:var(--ink);scroll-behavior:smooth}
   body{
-    background:var(--ink); color:var(--cream);
+    background:var(--ink);color:var(--cream);
     font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
-    line-height:1.55; -webkit-font-smoothing:antialiased;
+    line-height:1.62;-webkit-font-smoothing:antialiased
   }
   .wrap{max-width:620px;margin:0 auto;padding:0 26px}
-
-  /* ── hero ───────────────────────────────────────── */
-  header{padding:62px 0 20px;text-align:center}
-  .wordmark{font-family:'Playfair Display',Georgia,serif;font-size:30px}
-  .eyebrow{
-    margin-top:10px;font-size:10px;letter-spacing:.17em;text-transform:uppercase;
-    color:var(--gold);font-weight:500;max-width:22em;margin-inline:auto;line-height:1.7
-  }
-  .hero-h{
-    font-family:'Playfair Display',Georgia,serif;font-weight:400;
-    font-size:36px;line-height:1.18;margin-top:36px
-  }
-  .hero-p{color:var(--cream2);margin-top:18px;font-size:17px;max-width:30em;margin-inline:auto}
-
+  header{padding:52px 0 0;text-align:center}
+  .wordmark{font-family:'Playfair Display',Georgia,serif;font-size:26px;color:var(--cream);text-decoration:none}
+  h1{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:36px;line-height:1.16;margin-top:30px}
+  .lede{color:var(--cream2);margin-top:18px;font-size:17.5px}
+  section{margin:54px 0}
+  h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:25px;line-height:1.25;margin-bottom:14px}
+  p{color:var(--cream2);font-size:16.5px;margin-top:15px}
+  p:first-of-type{margin-top:0}
+  em{color:var(--cream);font-style:italic}
+  .six{list-style:none;margin-top:24px;display:grid;gap:12px}
+  .six li{background:var(--ink-raised);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .six b{display:block;color:var(--cream);font-weight:500;font-size:17px}
+  .six .modes{display:block;color:var(--gold);font-size:11px;letter-spacing:.13em;text-transform:uppercase;margin-top:7px}
+  .six p{font-size:15.5px;margin-top:11px}
+  .pull{background:var(--ink-raised);border:1px solid var(--line);border-radius:16px;padding:26px 24px;margin-top:22px}
+  .pull h2{font-size:22px}
   .cta{
     display:inline-flex;align-items:center;gap:10px;justify-content:center;
-    background:var(--gold);color:var(--ink);text-decoration:none;
-    font-weight:600;font-size:16px;padding:16px 30px;border-radius:12px;
-    margin-top:30px;border:1px solid var(--gold-deep)
+    background:var(--gold);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;
+    padding:16px 30px;border-radius:12px;margin-top:24px;border:1px solid var(--gold-deep)
   }
-  .cta:active{transform:translateY(1px)}
   .cta svg{width:18px;height:18px;flex:none}
   .free{display:block;margin-top:14px;font-size:13px;color:var(--cream3)}
-
-  /* ── screenshots: no frame, edges dissolved into the page ── */
-  .shot{
-    margin:14px auto 22px;max-width:402px;
-    opacity:0;transform:translateY(36px);
-    transition:opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1);
-    will-change:opacity, transform;
-  }
-  .shot.in{opacity:1;transform:none}
-  /* The first shot sits at the fold. Revealing it on scroll means the fold
-     looks empty on open, which is the opposite of what it is for. */
-  .shot.eager{opacity:1;transform:none}
-  .shot img{
-    width:100%;height:auto;display:block;
-    /* the panels carry two background tones, so a flat page colour would seam.
-       Feathering all four edges hides the join whichever tone meets the page. */
-    -webkit-mask-image:
-      linear-gradient(to right,  transparent 0, #000 11%, #000 89%, transparent 100%),
-      linear-gradient(to bottom, transparent 0, #000 7%,  #000 93%, transparent 100%);
-    mask-image:
-      linear-gradient(to right,  transparent 0, #000 11%, #000 89%, transparent 100%),
-      linear-gradient(to bottom, transparent 0, #000 7%,  #000 93%, transparent 100%);
-    -webkit-mask-composite:source-in;
-    mask-composite:intersect;
-  }
-
-  /* ── sections ───────────────────────────────────── */
-  main{padding-top:10px}
-  section{margin:54px 0 62px}
-  h2{font-family:'Playfair Display',Georgia,serif;font-weight:400;font-size:27px;line-height:1.25}
-  .sub{color:var(--cream2);margin-top:12px;font-size:16px}
-
-  .metrics{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
-  .metrics li{
-    padding:14px 2px;border-bottom:1px solid var(--line);
-    display:flex;gap:14px;align-items:baseline;font-size:15px;color:var(--cream2)
-  }
-  .metrics b{color:var(--cream);font-weight:500;min-width:118px;flex:none}
-
-  .steps{list-style:none;counter-reset:s;margin-top:26px}
-  .steps li{counter-increment:s;position:relative;padding:0 0 26px 46px;font-size:16px;color:var(--cream2)}
-  .steps li::before{
-    content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;
-    border-radius:50%;background:var(--ink-raised);border:1px solid var(--gold-dim);
-    color:var(--gold);font-size:13px;font-weight:600;
-    display:flex;align-items:center;justify-content:center
-  }
-  .steps b{color:var(--cream);font-weight:500}
-
-  .pull{background:var(--ink-raised);border:1px solid var(--line);border-radius:16px;padding:26px 24px}
-  .pull p{color:var(--cream2);font-size:15px;margin-top:10px}
-
   .closer{text-align:center;margin:56px auto 10px}
-
   footer{padding:30px 0 54px;font-size:14px;color:var(--cream3);text-align:center}
   footer a{color:var(--cream2);text-decoration:none;border-bottom:1px solid var(--line)}
   .dot{margin:0 9px;color:var(--line)}
-
-  /* ── nav + second path ────────────────────────── */
-  nav.top{display:flex;gap:17px;justify-content:center;margin-top:20px;font-size:12.5px;flex-wrap:wrap}
-  nav.top a{color:var(--cream3);text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent}
-  nav.top a:hover,nav.top a:focus{color:var(--cream2);border-bottom-color:var(--gold-dim)}
-  .hero-who{color:var(--cream3);margin-top:16px;font-size:14px;max-width:30em;margin-inline:auto}
-  .second{display:inline-block;margin-top:18px;font-size:14px;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:2px}
-
-  /* The hero is followed by a screenshot whose dark background is nearly the
-     page colour, with a feathered top edge — so on a phone the fold reads as
-     the end of the page. This hairline marks the boundary and drifts downward
-     to show there is more. */
-  .cue{display:flex;justify-content:center;margin-top:30px;padding-bottom:2px}
-  .cue i{
-    display:block;width:1px;height:44px;
-    background:linear-gradient(to bottom,transparent,var(--gold-dim) 45%,transparent);
-    animation:cuedrift 2.6s ease-in-out infinite
-  }
-  @keyframes cuedrift{
-    0%,100%{opacity:.28;transform:translateY(-7px) scaleY(.92)}
-    50%    {opacity:1;  transform:translateY(7px)  scaleY(1)}
-  }
-
-  /* ── pricing tiers ─────────────────────────── */
-  .tiergroup{margin-top:28px}
-  .tiergroup h3{
-    font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
-    font-weight:500;margin-bottom:12px
-  }
-  .tiers{list-style:none;display:grid;gap:11px}
-  .tier{background:var(--ink-raised);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-  .tier-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
-  .tier-name{color:var(--cream);font-weight:500;font-size:16px}
-  .tier-name i{
-    display:block;font-style:normal;font-weight:400;font-size:13px;
-    color:var(--cream3);margin-top:3px
-  }
-  .tier-price{
-    font-family:'Playfair Display',Georgia,serif;font-size:23px;color:var(--cream);
-    white-space:nowrap;line-height:1
-  }
-  .tier-price i{font-family:Inter,sans-serif;font-style:normal;font-size:13px;color:var(--cream3)}
-  .tier-note{color:var(--cream2);font-size:14px;margin-top:7px}
-  .tier-badge{
-    display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--gold);border:1px solid var(--gold-dim);border-radius:99px;
-    padding:3px 10px;margin-top:11px
-  }
-  .paynote{color:var(--cream3);font-size:13px;margin-top:20px}
-  .faq{margin-top:26px;border-top:1px solid var(--line)}
-  .faq>div{border-bottom:1px solid var(--line);padding:18px 2px}
-  .faq b{display:block;color:var(--cream);font-weight:500;font-size:15px;margin-bottom:6px}
-  .faq p{color:var(--cream2);font-size:15px}
-  .madeby{display:block;margin-top:16px;color:var(--cream3)}
-  .portrait{
-    width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;
-    flex:none;border:1px solid var(--line)
-  }
-  .wholine{display:flex;align-items:center;gap:16px;margin:4px 0 20px}
-  .wholine b{display:block;color:var(--cream);font-weight:500;font-size:16px}
-  .wholine span{display:block;color:var(--cream3);font-size:14px;margin-top:3px}
-  .quotes{list-style:none;display:grid;gap:12px;margin-top:26px}
-  .quote{background:var(--ink-raised);border:1px solid var(--line);border-radius:14px;padding:22px 20px}
-  .quote p{color:var(--cream);font-size:16px;font-style:italic}
-  .quote cite{display:block;margin-top:12px;font-size:13px;font-style:normal;color:var(--cream3)}
-  .paynote a{color:var(--cream2);text-decoration:none;border-bottom:1px solid var(--line)}
-
-
-  /* Tap targets: the audit wants 44px+. A centred overlay gives the full hit
-     area without moving anything on the page. */
-  nav.top a,footer a,.second,.paynote a,a.wordmark{position:relative}
-  nav.top a::after,footer a::after,.second::after,.paynote a::after,a.wordmark::after{
+  footer a,a.wordmark{position:relative}
+  footer a::after,a.wordmark::after{
     content:'';position:absolute;left:-6px;right:-6px;top:50%;
     transform:translateY(-50%);height:44px
   }
-  @media (prefers-reduced-motion:reduce){
-    .cue i{animation:none;opacity:.55}
-    .shot{opacity:1;transform:none;transition:none}
-    html{scroll-behavior:auto}
-  }
-  @media (max-width:420px){
-    .hero-h{font-size:30px}
-    h2{font-size:24px}
-  }
+  @media (max-width:420px){h1{font-size:30px}h2{font-size:23px}}
 </style>
+<!-- Authorship + entity markup. One Organization @id for the whole site. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -259,46 +114,28 @@
       ]
     },
     {
-      "@type": "WebSite",
-      "@id": "https://presenceapp.co/#website",
-      "url": "https://presenceapp.co/",
-      "name": "Presence",
+      "@type": "Article",
+      "@id": "https://presenceapp.co/speaking-feedback/#article",
+      "headline": "Nobody is going to tell you how you come across",
+      "description": "What is actually being judged when you speak, why you cannot see it yourself, and what a number does that an opinion cannot.",
+      "url": "https://presenceapp.co/speaking-feedback/",
+      "mainEntityOfPage": { "@id": "https://presenceapp.co/speaking-feedback/#article" },
+      "image": "https://presenceapp.co/shots/og.jpg",
+      "author": { "@id": "https://presenceapp.co/about/#lincoln", "@type": "Person", "name": "Lincoln Snoke" },
       "publisher": { "@id": "https://presenceapp.co/#org" },
-      "inLanguage": "en"
+      "isPartOf": { "@id": "https://presenceapp.co/#website" },
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-17"
     },
     {
-      "@type": "MobileApplication",
-      "@id": "https://presenceapp.co/#app",
-      "name": "Presence \u2014 AI Speech Coach",
-      "operatingSystem": "iOS",
-      "applicationCategory": "EducationalApplication",
-      "url": "https://presenceapp.co/",
-      "installUrl": "https://apps.apple.com/app/apple-store/id6795690979",
-      "publisher": {"@id": "https://presenceapp.co/#org"},
-      "description": "Record a practice talk. Presence scores six delivery metrics \u2014 eye contact, filler words, speaking pace, posture, hand gestures and facial energy \u2014 and tells you which one to fix first.",
-      "featureList": "Eye contact, Filler words, Speaking pace, Posture, Hand gestures, Facial energy",
-      "offers": [
-        {"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD","description":"One scored session a month"},
-        {"@type":"Offer","name":"Monthly","price":"7.99","priceCurrency":"USD"},
-        {"@type":"Offer","name":"Annual","price":"59.99","priceCurrency":"USD"},
-        {"@type":"Offer","name":"Team","price":"29.99","priceCurrency":"USD","description":"Up to 5 seats"},
-        {"@type":"Offer","name":"Company","price":"79.99","priceCurrency":"USD","description":"Up to 25 seats"}
-      ]
+      "@type": "Person",
+      "@id": "https://presenceapp.co/about/#lincoln",
+      "name": "Lincoln Snoke",
+      "description": "Builds and runs Presence",
+      "image": "https://presenceapp.co/shots/founder.jpg",
+      "url": "https://presenceapp.co/about/",
+      "worksFor": { "@id": "https://presenceapp.co/#org" }
     }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"How does the scoring actually work?","acceptedAnswer":{"@type":"Answer","text":"Body and hand tracking runs over the video frames; filler words and pace come from the transcript. Each of the six metrics gets its own number, plus an overall score."}},
-    {"@type":"Question","name":"What happens to my recordings?","acceptedAnswer":{"@type":"Answer","text":"They are discarded once the score is written. Nothing is stored on a server and nothing is used to train anything."}},
-    {"@type":"Question","name":"What does free include?","acceptedAnswer":{"@type":"Answer","text":"One scored session a month, with all six metrics scored in full. The limit is how often you can score, not how much of the score you see."}},
-    {"@type":"Question","name":"Do the drills replace a human coach?","acceptedAnswer":{"@type":"Answer","text":"No. Presence measures delivery habits such as pace, eye contact and filler words. It has no opinion on whether your argument was good. It is for the reps between the coaching, not instead of it."}},
-    {"@type":"Question","name":"Does it work on Android?","acceptedAnswer":{"@type":"Answer","text":"No. Presence is iPhone only. There is no Android app and no web version."}},
-    {"@type":"Question","name":"How accurate is it?","acceptedAnswer":{"@type":"Answer","text":"The six metrics are counts and measurements rather than judgements: filler words are counted, pace is words per minute, eye contact is where you were looking. The numbers are checkable against your own video."}}
   ]
 }
 </script>
@@ -306,274 +143,198 @@
 <body>
 
 <header class="wrap">
-  <div class="wordmark">Presence</div>
-  <div class="eyebrow">For people rehearsing a pitch, a demo, or a keynote</div>
-  <nav class="top">
-    <a href="#metrics">What it scores</a>
-    <a href="#how">How it works</a>
-    <a href="#pricing">Pricing</a>
-    <a href="about/">About</a>
-  </nav>
-  <h1 class="hero-h">Find out what you<br>actually sound like.</h1>
-  <p class="hero-p">
-    Record a practice talk. Presence scores the six things that decide whether
-    people believe you — and tells you which one to fix first.
+  <a class="wordmark" href="../">Presence</a>
+  <h1>Nobody is going to tell you.</h1>
+  <p class="lede">
+    Not your colleagues, not your friends, and definitely not the person who just
+    watched you present. You get &ldquo;that went well&rdquo; and you go home none the wiser.
   </p>
-  <a class="cta" href="https://apps.apple.com/app/apple-store/id6795690979?pt=128732232&amp;ct=website&amp;mt=8">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.5zM14.2 5.3c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
-    Download on the App&nbsp;Store
-  </a>
-  <span class="free">Free: one scored session a month. Then $7.99/mo · iPhone</span>
-  <a class="second" href="#pricing">Or see what it costs first →</a>
-  <div class="cue" aria-hidden="true"><i></i></div>
 </header>
 
 <main>
 
-  <!-- Shown only when arriving from a Supabase email link -->
+  <section class="wrap">
+    <h2>Why doesn&rsquo;t anyone tell you how you came across?</h2>
+    <p>
+      It is not that people don&rsquo;t notice. They notice that you said &ldquo;um&rdquo; forty
+      times, that you rocked side to side the whole way through, that you never
+      looked up from your notes. They just aren&rsquo;t going to say it. Telling someone
+      they came across badly is a small social injury, and almost nobody will
+      volunteer one over a presentation that was, on balance, fine.
+    </p>
+    <p>
+      So the signal you get back is flat. Everything reads as &ldquo;good job&rdquo;, whether
+      you were excellent or merely survivable, and you have no way to tell which of
+      those you were.
+    </p>
+  </section>
 
-  <div id="marketing">
+  <section class="wrap">
+    <h2>Doesn&rsquo;t watching yourself back fix it?</h2>
+    <p>
+      No &mdash; because you are the worst possible audience for your own talk.
+          Filming yourself is the obvious move, but you already know what you meant to say,
+      so your brain quietly fills in the clarity that wasn&rsquo;t there.
+    </p>
+    <p>
+      You also cannot count your own filler words. You didn&rsquo;t hear them while you
+      were speaking and you mostly won&rsquo;t hear them on playback either, because your
+      attention is on the content. And you have no idea whether 170 words a minute
+      is fast, because it is the speed you always talk.
+    </p>
+    <p>
+      What comes back from watching yourself is a feeling &mdash; usually &ldquo;ugh&rdquo;. A
+      feeling is not something you can work on.
+    </p>
+  </section>
 
-    <figure class="shot eager"><picture><source type="image/webp" srcset="shots/01.webp 603w, shots/01@2x.webp 1206w" sizes="(max-width: 432px) 100vw, 402px"><img src="shots/01.jpg" srcset="shots/01.jpg 603w, shots/01@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Presence home screen with an overall score of 84" loading="eager" fetchpriority="high" width="560" height="1218"></picture></figure>
-    <figure class="shot"><picture><source type="image/webp" srcset="shots/02.webp 603w, shots/02@2x.webp 1206w" sizes="(max-width: 432px) 100vw, 402px"><img src="shots/02.jpg" srcset="shots/02.jpg 603w, shots/02@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Score breakdown across six delivery metrics" loading="lazy" width="560" height="1218"></picture></figure>
+  <section class="wrap">
+    <h2>What are people actually judging when you speak?</h2>
+    <p>
+      Six things, and each one fails in more than one direction. Knowing <em>which</em>
+      direction is most of the work, because the fix for one is often the exact
+      opposite of the fix for the other.
+    </p>
+    <ul class="six">
+      <li>
+        <b>Eye contact</b>
+        <span class="modes">Drifting &middot; Locked on</span>
+        <p>
+          Everyone assumes the failure is looking away. Half the time it is the
+          opposite: a fixed, unblinking stare at one person or one camera, which
+          reads as intense rather than warm. The advice &ldquo;make more eye contact&rdquo;
+          makes that one worse.
+        </p>
+      </li>
+      <li>
+        <b>Filler words</b>
+        <span class="modes">Thinking time &middot; Habitual tic &middot; Nerves</span>
+        <p>
+          Three different problems that sound identical. An &ldquo;um&rdquo; buying time while
+          you think needs a pause instead. A tic needs you to notice it at all.
+          Nervous filling needs the nerves addressed, not the word. Being told
+          &ldquo;stop saying um&rdquo; helps with none of them.
+        </p>
+      </li>
+      <li>
+        <b>Speaking pace</b>
+        <span class="modes">Rushing &middot; Dragging</span>
+        <p>
+          Past about 165 words a minute you have stopped giving people time to
+          follow. Below roughly 110 you are losing them a different way. Under
+          pressure almost everyone speeds up, and nobody can feel themselves doing
+          it.
+        </p>
+      </li>
+      <li>
+        <b>Posture</b>
+        <span class="modes">Slouching &middot; Swaying</span>
+        <p>
+          Slouching reads as not wanting to be there. Swaying &mdash; the slow shift
+          from foot to foot &mdash; reads as nerves, and it is the one people are most
+          astonished to discover they do.
+        </p>
+      </li>
+      <li>
+        <b>Hand gestures</b>
+        <span class="modes">Frozen &middot; Repetitive &middot; Mismatched</span>
+        <p>
+          Hands pinned to your sides, the same chop over and over, or gestures that
+          don&rsquo;t land with what you&rsquo;re saying. All three pull attention away from the
+          words, and all three are invisible to you in the moment.
+        </p>
+      </li>
+      <li>
+        <b>Facial energy</b>
+        <span class="modes">Flat &middot; Mismatched</span>
+        <p>
+          Flattening out is what concentration looks like from the inside and what
+          boredom looks like from the outside. The mismatch version is worse:
+          delivering good news with the face of someone reading a tax form.
+        </p>
+      </li>
+    </ul>
+  </section>
 
-    <section class="wrap" id="metrics">
-      <h2>Six things, scored every time.</h2>
-      <p class="sub">
-        Eye contact, posture and hand gestures — the part of delivery a voice-only
-        app cannot see. Same six every session, so you can see which habits are
-        actually shifting.
+  <section class="wrap">
+    <h2>What does a number do that an opinion can&rsquo;t?</h2>
+    <p>
+      &ldquo;You seemed a bit rushed&rdquo; is unfalsifiable and unactionable. <em>174 words a
+      minute, up from 151 last time</em> is neither. You can work on it, and you can
+      tell whether the work did anything.
+    </p>
+    <p>
+      That is the only real argument for measuring this. Not that a score
+      understands you better than a person does &mdash; it doesn&rsquo;t, and it has no opinion
+      on whether your argument was any good. But it will tell you the same true
+      thing every time, without deciding to be kind about it.
+    </p>
+    <div class="pull">
+      <h2>What this is not</h2>
+      <p>
+        Presence measures delivery. It will not write your talk, tell you whether
+        your point landed, or replace a coach who can watch you and say something a
+        number can&rsquo;t. It is for the reps in between &mdash; the part nobody watches,
+        where until now you had no idea whether you were improving.
       </p>
-      <p class="sub" style="margin-top:14px">
-        <a href="speaking-feedback/" style="color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:2px">How each one fails, and why you can&rsquo;t see it yourself &rarr;</a>
+    </div>
+  </section>
+
+    <section class="wrap">
+      <h2>What do you actually get back?</h2>
+      <p>
+        Six numbers and an overall score, then a single drill aimed at whichever metric
+        came back weakest &mdash; picked from a library of 39, each one written for a
+        specific way one of the six goes wrong. Not a report to read. One thing to do
+        before the next time you speak.
       </p>
-      <ul class="metrics">
-        <li><b>Eye contact</b> Who you were really talking to.</li>
-        <li><b>Filler words</b> Every "um", counted and placed.</li>
-        <li><b>Speaking pace</b> Whether you outran the room.</li>
-        <li><b>Posture</b> What you looked like holding the floor.</li>
-        <li><b>Hand gestures</b> What your hands were saying.</li>
-        <li><b>Facial energy</b> Whether you held attention or flattened out.</li>
-      </ul>
-    </section>
-
-    <figure class="shot"><picture><source type="image/webp" srcset="shots/03.webp 603w, shots/03@2x.webp 1206w" sizes="(max-width: 432px) 100vw, 402px"><img src="shots/03.jpg" srcset="shots/03.jpg 603w, shots/03@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="A practice drill in the app" loading="lazy" width="560" height="1218"></picture></figure>
-
-    <section class="wrap" id="how">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><b>Record a talk.</b> Ninety seconds is enough. Or upload something you've already filmed.</li>
-        <li><b>Get the numbers.</b> An overall score, a breakdown across all six, and what the app actually saw.</li>
-        <li><b>Fix one habit.</b> 39 drills, matched to whichever metric came back weakest.</li>
-      </ol>
-    </section>
-
-    <figure class="shot"><picture><source type="image/webp" srcset="shots/04.webp 603w, shots/04@2x.webp 1206w" sizes="(max-width: 432px) 100vw, 402px"><img src="shots/04.jpg" srcset="shots/04.jpg 603w, shots/04@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Progress chart showing scores over time" loading="lazy" width="560" height="1218"></picture></figure>
-    <section class="wrap" id="teams">
-      <h2>See where your team is weakest.</h2>
-      <p class="sub">
-        One person pays and invites the rest by email. Everybody records their own
-        practice talks and keeps their own scores private; you see which of the six
-        the group as a whole is worst at, so you can drill the right one together.
-        Team is $29.99 a month for 5 seats, Company $79.99 for 25.
-      </p>
-    </section>
-
-    <figure class="shot"><picture><source type="image/webp" srcset="shots/05.webp 603w, shots/05@2x.webp 1206w" sizes="(max-width: 432px) 100vw, 402px"><img src="shots/05.jpg" srcset="shots/05.jpg 603w, shots/05@2x.jpg 1206w" sizes="(max-width: 432px) 100vw, 402px" alt="Team dashboard showing where a team is weakest" loading="lazy" width="560" height="1218"></picture></figure>
-
-    <section class="wrap" id="pricing">
-      <h2>What it costs</h2>
-      <p class="sub">
-        One free session a month, no card. Everything below is bought inside the
-        app through the App Store.
-      </p>
-
-      <div class="tiergroup">
-        <h3>For you</h3>
-        <ul class="tiers">
-          <li class="tier">
-            <div class="tier-top"><span class="tier-name">Free<i>one session a month</i></span><span class="tier-price">$0</span></div>
-            <p class="tier-note">One session a month, scored in full — all six metrics and the drills that go with them.</p>
-          </li>
-          <li class="tier">
-            <div class="tier-top"><span class="tier-name">Monthly<i>unlimited practice</i></span><span class="tier-price">$7.99<i>/mo</i></span></div>
-            <p class="tier-note">Everything in Free, without the once-a-month cap. Practise as often as you want.</p>
-          </li>
-          <li class="tier">
-            <div class="tier-top"><span class="tier-name">Annual<i>unlimited, billed yearly</i></span><span class="tier-price">$59.99<i>/yr</i></span></div>
-            <p class="tier-note">The same as Monthly, billed once a year — $5.00 a month. Private speech coaching typically runs $100–300 an hour; this is a year for less than one of those.</p>
-            <span class="tier-badge">Best value</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="tiergroup">
-        <h3>For a team</h3>
-        <ul class="tiers">
-          <li class="tier">
-            <div class="tier-top"><span class="tier-name">Team<i>up to 5 seats</i></span><span class="tier-price">$29.99<i>/mo</i></span></div>
-            <p class="tier-note">A dashboard showing which of the six the team as a whole is worst at, so you drill the right one.</p>
-          </li>
-          <li class="tier">
-            <div class="tier-top"><span class="tier-name">Company<i>up to 25 seats</i></span><span class="tier-price">$79.99<i>/mo</i></span></div>
-            <p class="tier-note">Manager analytics, priority support, and coaching modes tuned to your industry.</p>
-          </li>
-        </ul>
-      </div>
-
-      <p class="paynote">
-        Prices in US dollars. The App Store bills in your own currency and shows
-        you the exact amount before you confirm. <a href="pricing/">Full plan details →</a>
+      <p>
+        The video is discarded once the score is written, so nothing accumulates on any
+        server &mdash; <a href="../about/">what happens to your recordings</a> is set out
+        in full on the about page. The <a href="../pricing/">free tier is one scored
+        session a month</a>, which is enough to find out whether any of this is true of
+        you.
       </p>
     </section>
 
     <section class="wrap">
-      <div class="pull">
-        <h2>Your recordings aren't kept.</h2>
-        <p>
-          Body and hand tracking runs over the frames, filler words and pace come
-          from the transcript, and the video is discarded once the score is written.
-          Nothing sits on a server waiting to be found, and nothing is used to train
-          anything.
-        </p>
-      </div>
+      <h2>Does it work if English isn&rsquo;t your first language?</h2>
+      <p>
+        Partly, and it is worth knowing which part. Four of the six &mdash; eye contact,
+        posture, hand gestures and facial energy &mdash; are measured from the video
+        frames, and they do not care what language you are speaking.
+      </p>
+      <p>
+        The other two do. Filler words are counted against an English list &mdash;
+        <em>um</em>, <em>uh</em>, <em>er</em>, <em>erm</em> and the rest &mdash; so a
+        hesitation sound that is not on that list is not counted at all. The pace
+        thresholds are English-speaking norms too. If you present in another language,
+        read those two numbers as rough and the other four as real.
+      </p>
     </section>
 
-    <section class="wrap" id="faq">
-      <h2>Questions people ask</h2>
-      <div class="faq">
-        <div>
-          <b>How does the scoring actually work?</b>
-          <p>Body and hand tracking runs over the video frames; filler words and pace come from the transcript. Each of the six gets its own number, plus an overall score and notes on what the app saw.</p>
-        </div>
-        <div>
-          <b>What happens to my recordings?</b>
-          <p>They are discarded once the score is written. Nothing is stored on a server and nothing is used to train anything.</p>
-        </div>
-        <div>
-          <b>What does free include?</b>
-          <p>One scored session a month, with all six metrics scored in full. Nothing is held back from the score itself — the limit is how often, not how much.</p>
-        </div>
-        <div>
-          <b>Do the drills replace a human coach?</b>
-          <p>No, and they are not meant to. Presence measures delivery habits — whether you rushed, where you looked, how often you said "um". It has no opinion on whether your argument was any good, and it cannot read a room for you. It is for the reps between the coaching, not instead of it.</p>
-        </div>
-        <div>
-          <b>How accurate is it?</b>
-          <p>The six metrics are counts and measurements, not judgements: filler words are counted, pace is words per minute, eye contact is where you were actually looking. That is deliberately a narrower claim than "rates your speech" — it means the numbers are checkable against your own video.</p>
-        </div>
-        <div>
-          <b>Does it work on Android?</b>
-          <p>No — Presence is iPhone only. There is no Android app and no web version.</p>
-        </div>
-        <div>
-          <b>Does it work on long videos?</b>
-          <p>Yes. A 20-minute upload scores in roughly the same time as an 8-minute one, a couple of minutes either way.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ─────────────────────────────────────────────────────────────────────
-         SOCIAL PROOF — built and styled, deliberately left empty.
-         Uncomment this block and drop in real quotes the moment you have them.
-         Each needs a real person, a real name, and their permission. Your dad
-         already reviewed the app and gave you notes; a VP at an oil and gas
-         company, named, is worth more than ten anonymous five-star blurbs.
-         Same for the App Store rating line once reviews actually exist.
-    <section class="wrap" id="proof">
-      <h2>What people say</h2>
-      <ul class="quotes">
-        <li class="quote">
-          <p>REAL QUOTE HERE.</p>
-          <cite>Real Name — real role, real company</cite>
-        </li>
-        <li class="quote">
-          <p>REAL QUOTE HERE.</p>
-          <cite>Real Name — real role, real company</cite>
-        </li>
-      </ul>
-      <p class="paynote">RATING once there are reviews, e.g. 4.8 from 31 ratings on the App Store.</p>
-    </section>
-         ───────────────────────────────────────────────────────────────────── -->
-
-    <section class="wrap" id="who">
-      <div class="pull">
-        <h2>Who made this</h2>
-        <div class="wholine">
-          <picture><source type="image/webp" srcset="shots/founder.webp"><img class="portrait" src="shots/founder.jpg" alt="Lincoln Snoke"
-               width="76" height="76" loading="lazy"></picture>
-          <div>
-            <b>Lincoln Snoke</b>
-            <span>Builds and runs Presence</span>
-          </div>
-        </div>
-        <p>
-          “You did great” is the only feedback most people ever get, and it
-          isn’t feedback. Presence gives you six numbers instead.
-        </p>
-        <p style="margin-top:14px">
-          No team, no investors, no support queue. The address at the bottom of
-          this page comes to me, and I answer it.
-        </p>
-      </div>
-    </section>
-
-
-
-    <div class="closer wrap">
-      <h2>Command the room. Every&nbsp;time.</h2>
-      <p class="sub">Most people have no idea what they sound like. The only feedback they get is whether somebody looked bored.</p>
-      <a class="cta" href="https://apps.apple.com/app/apple-store/id6795690979?pt=128732232&amp;ct=website_footer&amp;mt=8">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.5zM14.2 5.3c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
-        Download on the App&nbsp;Store
-      </a>
-          <p class="social">See it working on <a href="https://www.tiktok.com/@presencescore" target="_blank" rel="noopener">TikTok</a><span class="dot">&middot;</span><a href="https://www.instagram.com/presencescore" target="_blank" rel="noopener">Instagram</a></p>
+  <div class="closer wrap">
+    <h2>Find out which one you do.</h2>
+    <p>Record a practice talk. Get six numbers and a drill for the weakest one.</p>
+    <a class="cta" href="https://apps.apple.com/app/apple-store/id6795690979?pt=128732232&amp;ct=speaking_feedback&amp;mt=8">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.8-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.5zM14.2 5.3c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg>
+      Download on the App&nbsp;Store
+    </a>
+    <span class="free">One free session a month &middot; iPhone &middot; your video is deleted after scoring</span>
+        <p class="social">See it working on <a href="https://www.tiktok.com/@presencescore" target="_blank" rel="noopener">TikTok</a><span class="dot">&middot;</span><a href="https://www.instagram.com/presencescore" target="_blank" rel="noopener">Instagram</a></p>
 </div>
-
-  </div>
 
 </main>
 
 <footer class="wrap">
-  <a href="pricing/">Pricing</a>
-  <span class="dot">·</span>
-  <a href="#faq">FAQ</a>
-  <span class="dot">·</span>
-  <a href="about/">About</a>
-  <span class="dot">·</span>
-  <a href="speaking-feedback/">Why it matters</a>
-  <span class="dot">·</span>
-  <a href="https://vivacious-soap-592.notion.site/Privacy-Policy-cf30595282ed82fe9cd601ae1f3ed9cd">Privacy</a>
-  <span class="dot">·</span>
-  <a href="https://vivacious-soap-592.notion.site/Terms-of-Service-for-Presence-3a60595282ed80eb8964f9862896e012">Terms</a>
-  <span class="dot">·</span>
+  <a href="../">Home</a>
+  <span class="dot">&middot;</span>
+  <a href="../pricing/">Pricing</a>
+  <span class="dot">&middot;</span>
+  <a href="../about/">About</a>
+  <span class="dot">&middot;</span>
   <a href="mailto:support@presenceapp.co">Support</a>
-  <span class="madeby">Made by <a href="about/">Lincoln Snoke</a></span>
 </footer>
-
-<script>
-(function () {
-  var shots = document.querySelectorAll('.shot');
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !('IntersectionObserver' in window)) {
-    for (var i = 0; i < shots.length; i++) shots[i].classList.add('in');
-    return;
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-  for (var j = 0; j < shots.length; j++) io.observe(shots[j]);
-
-  // Safety net: if anything is still hidden after 4s — observer never fired,
-  // a browser quirk, images that failed to lay out — show it anyway. A blank
-  // page below the fold is far worse than a missed animation.
-  setTimeout(function () {
-    for (var k = 0; k < shots.length; k++) shots[k].classList.add('in');
-  }, 4000);
-})();
-</script>
 
 </body>
 </html>
