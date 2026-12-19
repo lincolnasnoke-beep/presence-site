@@ -35,10 +35,26 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%;background:var(--ink)}
   body{
-    background:var(--ink);color:var(--cream);
+    background:
+      radial-gradient(ellipse 120% 560px at 50% 0,
+        rgba(200,169,110,.14) 0%, rgba(200,169,110,.053) 34%, rgba(200,169,110,0) 72%)
+        no-repeat top center,
+      var(--ink);color:var(--cream);
     font-family:Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
     line-height:1.55;-webkit-font-smoothing:antialiased
   }
+  /* The wash is sized to viewport width, so the same value reads stronger on a
+     phone. Dial it back so it dies out above the headline instead of behind it. */
+  @media (max-width:600px){
+    body{
+      background:
+        radial-gradient(ellipse 130% 380px at 50% 0,
+          rgba(200,169,110,.10) 0%, rgba(200,169,110,.038) 34%, rgba(200,169,110,0) 72%)
+          no-repeat top center,
+        var(--ink);
+    }
+  }
+
   .wrap{max-width:620px;margin:0 auto;padding:0 26px}
   header{padding:48px 0 0;text-align:center}
   .wordmark{font-family:'Playfair Display',Georgia,serif;font-size:26px;color:var(--cream);text-decoration:none}
